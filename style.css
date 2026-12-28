@@ -761,8 +761,17 @@ ul.link-list p { margin: .2rem 0 0; }
   text-indent: -1.25em;
 }
 /* A narrow screen: smaller poem text, so fewer lines have to wrap. */
+/* On a narrow phone the poem is set a little smaller, so that more of the
+   lines fit on one line and read as the poet broke them. Lines that are still
+   longer than the screen wrap, and the wrapped part is indented, so the start
+   of each line stays visible. Nothing is ever cut off and nothing scrolls
+   sideways, because a sideways scroll would break zoom and the reflow of the
+   text. */
 @media (max-width: 26rem) {
-  .poem-text .stanza { font-size: 1.1rem; line-height: 1.95; }
+  .poem-text .stanza { font-size: 1rem; line-height: 1.9; }
+}
+@media (max-width: 22rem) {
+  .poem-text .stanza { font-size: .95rem; line-height: 1.85; }
 }
 .poem-text .stanza:last-child { margin-bottom: 0; }
 .back-link { margin: 0; }
