@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Resume builder — Raushan Kumar</title>
+
+<meta name="description" content="A free resume builder for students: fill in your details, then print or save a clean resume as a PDF from your browser. Nothing is sent anywhere.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<!-- The same page in the other language. -->
+<link rel="alternate" hreflang="hi" href="resume-hi.html">
+<link rel="alternate" hreflang="en" href="resume.html">
+
+<!-- Link preview. og:url and og:image can be added once the site has a live address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Resume builder — Raushan Kumar">
+<meta property="og:description" content="A free resume builder for students: fill in your details, then print or save a clean resume as a PDF from your browser. Nothing is sent anywhere.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Resume builder — Raushan Kumar">
+<meta name="twitter:description" content="A free resume builder for students: fill in your details, then print or save a clean resume as a PDF from your browser. Nothing is sent anywhere.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/resume.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/resume.html">
+<link rel="stylesheet" href="style.css">
+
+<!-- Applies the saved theme, contrast and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="resume-hi.html" hreflang="hi">हिंदी में पढ़ें</a></p>
+<p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html" aria-current="page">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<h1 class="page-title">Resume builder</h1>
+  <p class="lead">Fill in your details and this page writes a clean resume you can print, or save as a PDF from your browser.</p>
+  <p class="small-note">Nothing is sent anywhere and no account is needed. What you type stays in this browser on this device, and one button clears it. Only your name is required; leave anything else empty and it simply does not appear on the resume.</p>
+
+  <section class="card resume-help" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to use this page</h2>
+    <ol>
+      <li>Fill in what you have.</li>
+      <li>Press <strong>Show my resume</strong>. The resume appears below the form, written out in full.</li>
+      <li>Press <strong>Print or save as PDF</strong>. In the print window, choose <em>Save as PDF</em> to keep a copy on your device.</li>
+    </ol>
+    <p class="small-note">Everything on this page works from the keyboard alone, and every field has a label your screen reader will read.</p>
+  </section>
+
+  <form class="card resume-form" id="resumeForm" novalidate>
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="field">
+        <label for="rName">Full name <span class="req">(required)</span></label>
+        <p class="hint" id="rNameHint">As you want it printed at the top.</p>
+        <input type="text" id="rName" name="rName" autocomplete="name" aria-describedby="rNameHint">
+      </div>
+      <div class="field">
+        <label for="rEmail">Email address</label>
+        <p class="hint" id="rEmailHint">Optional.</p>
+        <input type="email" id="rEmail" name="rEmail" autocomplete="email" aria-describedby="rEmailHint">
+      </div>
+      <div class="field">
+        <label for="rPhone">Phone number</label>
+        <p class="hint" id="rPhoneHint">Optional.</p>
+        <input type="tel" id="rPhone" name="rPhone" autocomplete="tel" aria-describedby="rPhoneHint">
+      </div>
+      <div class="field">
+        <label for="rCity">City</label>
+        <p class="hint" id="rCityHint">Optional. For example: Delhi.</p>
+        <input type="text" id="rCity" name="rCity" autocomplete="address-level2" aria-describedby="rCityHint">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your studies</legend>
+      <div class="field">
+        <label for="rDegree">Course or degree</label>
+        <p class="hint" id="rDegreeHint">For example: B.A. (Hons) History.</p>
+        <input type="text" id="rDegree" name="rDegree" aria-describedby="rDegreeHint">
+      </div>
+      <div class="field">
+        <label for="rCollege">College or university</label>
+        <p class="hint" id="rCollegeHint">For example: SGTB Khalsa College, University of Delhi.</p>
+        <input type="text" id="rCollege" name="rCollege" aria-describedby="rCollegeHint">
+      </div>
+      <div class="field">
+        <label for="rYear">Year or semester</label>
+        <p class="hint" id="rYearHint">For example: 3rd year, or 5th semester.</p>
+        <input type="text" id="rYear" name="rYear" aria-describedby="rYearHint">
+      </div>
+      <div class="field">
+        <label for="rSchool">School and board</label>
+        <p class="hint" id="rSchoolHint">Optional. For example: BSEB, Patna.</p>
+        <input type="text" id="rSchool" name="rSchool" aria-describedby="rSchoolHint">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Skills, languages and experience</legend>
+      <div class="field">
+        <label for="rSkills">Skills</label>
+        <p class="hint" id="rSkillsHint">One skill per line.</p>
+        <textarea id="rSkills" name="rSkills" rows="4" aria-describedby="rSkillsHint"></textarea>
+      </div>
+      <div class="field">
+        <label for="rLanguages">Languages</label>
+        <p class="hint" id="rLanguagesHint">For example: Hindi, English.</p>
+        <input type="text" id="rLanguages" name="rLanguages" aria-describedby="rLanguagesHint">
+      </div>
+      <div class="field">
+        <label for="rExperience">Experience and activities</label>
+        <p class="hint" id="rExperienceHint">One per line. Teaching, volunteering, a job, a society.</p>
+        <textarea id="rExperience" name="rExperience" rows="4" aria-describedby="rExperienceHint"></textarea>
+      </div>
+      <div class="field">
+        <label for="rAchievements">Achievements</label>
+        <p class="hint" id="rAchievementsHint">One per line.</p>
+        <textarea id="rAchievements" name="rAchievements" rows="4" aria-describedby="rAchievementsHint"></textarea>
+      </div>
+      <div class="field">
+        <label for="rAbout">About you</label>
+        <p class="hint" id="rAboutHint">Two or three lines. What you are studying and what you want to do next.</p>
+        <textarea id="rAbout" name="rAbout" rows="4" aria-describedby="rAboutHint"></textarea>
+      </div>
+    </fieldset>
+
+    <div class="resume-actions">
+      <button type="submit" class="btn">Show my resume</button>
+      <button type="button" class="btn-secondary" id="resumePrint">Print or save as PDF</button>
+      <button type="button" class="btn-secondary" id="resumeClear">Clear the form</button>
+    </div>
+    <p class="form-status" id="resumeStatus" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="resume-preview" aria-labelledby="previewTitle">
+    <h2 id="previewTitle" class="resume-preview-title">Your resume</h2>
+    <article class="resume-doc" id="resumeDoc"></article>
+    <noscript><p class="card">This page needs JavaScript to build the resume. With JavaScript off you can still type your details, but the resume cannot be written out. You can copy your text into any word processor instead.</p></noscript>
+  </section>
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="resume.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

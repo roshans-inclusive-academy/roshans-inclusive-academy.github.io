@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Ludo against the computer — Raushan Kumar</title>
+
+<meta name="description" content="Ludo against the computer, played with the keyboard alone. The dice, the moves you can make and every token are said in words.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="hi" href="ludo-hi.html">
+<link rel="alternate" hreflang="en" href="ludo.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Ludo against the computer — Raushan Kumar">
+<meta property="og:description" content="Ludo against the computer, played with the keyboard alone. The dice, the moves you can make and every token are said in words.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ludo against the computer — Raushan Kumar">
+<meta name="twitter:description" content="Ludo against the computer, played with the keyboard alone. The dice, the moves you can make and every token are said in words.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/ludo.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/ludo.html">
+<link rel="stylesheet" href="style.css">
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="ludo-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+    <p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Ludo against the computer</h1>
+  <p class="lead">Ludo for two: you against the computer, four tokens each and one dice. The roll, the moves you can make and where every token is are all said in words.</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play, in short</h2>
+    <ol class="plain">
+      <li>Press Tab until you hear "Ludo board". The board is one place on the page.</li>
+      <li>Press R to roll the dice. The number is said.</li>
+      <li>You then hear which of your tokens can move. Press 1, 2, 3 or 4 to choose one, then Enter. If only one move is possible, the game plays it for you.</li>
+      <li>Press B at any time to hear where every token is.</li>
+    </ol>
+
+    <h3>Keys</h3>
+    <ul class="plain keys-list">
+      <li><kbd>R</kbd> rolls the dice.</li>
+      <li><kbd>1</kbd> to <kbd>4</kbd> choose one of your tokens. The arrow keys move between them too.</li>
+      <li><kbd>Enter</kbd> moves the token you have chosen.</li>
+      <li><kbd>B</kbd> describes the board: every token, and where it is.</li>
+      <li><kbd>S</kbd> gives the state of the game: whose turn it is, what the dice shows, and how many tokens are home.</li>
+      <li><kbd>U</kbd> takes back your last turn, and the computer's reply with it.</li>
+      <li><kbd>N</kbd> starts a new game.</li>
+    </ul>
+
+    <h3>The rules this game uses</h3>
+    <ul class="plain">
+      <li>Four tokens each, starting in the base. You need a 6 to bring a token out of the base.</li>
+      <li>A 6 gives you another roll. Three sixes in a row and your turn ends.</li>
+      <li>Landing on a square where the other side has a token sends that token back to its base, unless the square is one of the four marked safe squares: the two start squares, and the two squares eight steps after them.</li>
+      <li>After 52 squares a token turns into its own home column of five squares, and then home.</li>
+      <li>You need the exact number of steps left to reach home.</li>
+      <li>The first side with all four tokens home wins.</li>
+    </ul>
+    <p>Each roll is a random number from 1 to 6. There is no timer and there is no sound. Nothing moves until you press a key.</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">The board</h2>
+    <p id="ludoIntro">Your four tokens on the left, the computer's four on the right, and the dice at the top. The board on screen is a list, so nothing here depends on seeing a shape or a colour.</p>
+
+    <p class="game-message" id="ludoMessage" aria-hidden="true">Press Tab to the board, then R to roll the dice. Press B to hear where every token is.</p>
+
+    <div id="ludoBoard" class="ludo" role="application" tabindex="0"
+         aria-label="Ludo board. R rolls the dice. Number keys 1 to 4 choose a token, and Enter moves it. B describes the board, S gives the status, U undoes your last turn, N starts a new game."
+         aria-describedby="ludoIntro">
+      <p class="dice-line" aria-hidden="true"><span class="dice-label">Dice</span> <span id="ludoDice" class="dice">&ndash;</span></p>
+      <div class="ludo-lists" aria-hidden="true">
+        <div class="ludo-side">
+          <h3>Your tokens</h3>
+          <ol id="youList" class="ludo-token-list"></ol>
+        </div>
+        <div class="ludo-side">
+          <h3>The computer's tokens</h3>
+          <ol id="compList" class="ludo-token-list"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-buttons" role="group" aria-label="Game controls">
+      <button type="button" data-ludo="roll">Roll the dice (R)</button>
+      <button type="button" data-token="1">Token 1</button>
+      <button type="button" data-token="2">Token 2</button>
+      <button type="button" data-token="3">Token 3</button>
+      <button type="button" data-token="4">Token 4</button>
+      <button type="button" data-ludo="describe">Describe the board (B)</button>
+      <button type="button" data-ludo="status">Status (S)</button>
+      <button type="button" data-ludo="undo">Undo (U)</button>
+      <button type="button" data-ludo="new">New game (N)</button>
+    </div>
+
+    <h3>The board in words</h3>
+    <p class="small-note">The same eight tokens, written out, so you can read them line by line. This changes after every move.</p>
+    <div id="ludoTextBoard" class="text-board" aria-label="Where every token is, in words"></div>
+
+    <noscript>
+      <p><strong>This game needs JavaScript.</strong> The rules above are the same game, with a real board and a real dice.</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">About this game</h2>
+    <ul class="plain">
+      <li>The computer is a simple opponent. It prefers to send a token home, then to take one of yours, then to bring a token out of the base, then to move the token nearest home.</li>
+      <li>Every roll and every move is checked by the game before it is played.</li>
+      <li>One page, no pictures, no sound files and no other website. It works with no internet connection.</li>
+      <li>No scores, no leaderboards, no statistics, and nothing is saved between visits.</li>
+      <li>Everything is done with the keyboard. The mouse works too, but it is never needed.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-ludo.js"></script>
+</body>
+</html>

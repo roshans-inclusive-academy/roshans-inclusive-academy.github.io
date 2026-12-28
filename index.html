@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Raushan Kumar — Student, Poet and Teacher</title>
+
+<meta name="description" content="Raushan Kumar is a student, poet and teacher in Delhi. He writes Hindi poetry and keeps study resources for blind and low-vision students in one place.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<!-- The same page in the other language. -->
+<link rel="alternate" hreflang="hi" href="index-hi.html">
+<link rel="alternate" hreflang="en" href="index.html">
+
+<!-- Link preview. og:url and og:image can be added once the site has a live address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Raushan Kumar — Student, Poet and Teacher">
+<meta property="og:description" content="Raushan Kumar is a student, poet and teacher in Delhi. He writes Hindi poetry and keeps study resources for blind and low-vision students in one place.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Raushan Kumar — Student, Poet and Teacher">
+<meta name="twitter:description" content="Raushan Kumar is a student, poet and teacher in Delhi. He writes Hindi poetry and keeps study resources for blind and low-vision students in one place.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Raushan Kumar",
+  "jobTitle": "Accessible Web Developer and Educator",
+  "email": "mailto:raushankumar400@outlook.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Delhi",
+    "addressCountry": "IN"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Sri Guru Tegh Bahadur Khalsa College, University of Delhi"
+  },
+  "knowsAbout": ["Accessible web development", "Assistive technology", "Screen reader workflow", "Spoken English teaching"],
+  "sameAs": ["https://www.youtube.com/@RaushanKumar-gh4xx"]
+}
+</script>
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="index-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+<h1>Raushan Kumar</h1>
+    <p class="tagline">Student, poet and teacher</p>
+    <p class="site-line">Poems and study resources for blind and low-vision students, in one place.</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <section id="about" class="card" tabindex="-1" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About me</h2>
+    <p>I am Raushan Kumar, a student. I am 100% blind and I use a screen reader every day, and everything on this site is made to work with a screen reader and with the keyboard alone.</p>
+
+    <h3>Where I come from</h3>
+    <p>I grew up in Khutia, a village in the Mansi block of Khagaria district, in Bihar. I came to Delhi for my studies, and I live here now in a hostel near my college.</p>
+
+    <h3>My studies</h3>
+    <p>I am studying B.A. (Hons) Humanities and Social Sciences at Sri Guru Tegh Bahadur Khalsa College, University of Delhi, with History and Political Science. I am in the fifth semester of the 2026-27 session.</p>
+    <p>My schooling and my college teaching are in Hindi. I am working on my English reading and writing, because most of the material for the examinations I am aiming at is in English.</p>
+
+    <h3>How I study</h3>
+    <p>I read with a screen reader, and I listen to books and notes. In written examinations I write through a scribe, so I have learned to explain an answer clearly out loud before it is written down.</p>
+
+    <h3>What I am working on</h3>
+    <p>I have gathered my poems and my study material in one place on this site, so that blind and low-vision students can find all of it and use it with a screen reader. Every part of the site, the poems, the pages for students and the forms, is made to work with a screen reader and with the keyboard alone.</p>
+    <p>I write Hindi poetry, and I run a YouTube channel, ROSHANS INCLUSIVE ACADEMY, where the poems and my study material for blind and low-vision students go. I teach students, and I am working on my own English.</p>
+
+    <h3>What I want next</h3>
+    <p>I am preparing for the Civil Services Examination, and after graduation I want to do a three-year LLB. My aim is to work where law, public policy and the everyday problems of students like me meet.</p>
+    <p class="small-note" lang="hi">हिंदी में यही परिचय <a href="index-hi.html#about">हिंदी वाले पेज</a> पर है।</p>
+  </section>
+
+  <section id="skills" class="card" tabindex="-1" aria-labelledby="skillsTitle">
+    <h2 id="skillsTitle">Skills and learning</h2>
+    <ul class="plain">
+      <li>History and Political Science, studied in Hindi medium</li>
+      <li>Reading and writing in English as well as in Hindi</li>
+      <li>A screen reader and assistive technology, used every day</li>
+      <li>Writing Hindi poetry</li>
+      <li>Teaching students</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="card" tabindex="-1" aria-labelledby="projectsTitle">
+    <h2 id="projectsTitle">Projects and achievements</h2>
+    <ul class="cards">
+      <li class="mini-card">
+        <h3>My poems</h3>
+        <p>My Hindi poems, all of them in one place, each with the month I wrote it. <a href="poems.html">Read the poems.</a></p>
+      </li>
+      <li class="mini-card">
+        <h3>ROSHANS INCLUSIVE ACADEMY</h3>
+        <p>My YouTube channel, where the poem videos and my study material for blind and low-vision students go. <a href="https://www.youtube.com/@RaushanKumar-gh4xx" target="_blank" rel="noopener noreferrer">Open the channel<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+      </li>
+      <li class="mini-card">
+        <h3>Study material for blind and low-vision students</h3>
+        <p>Free screen readers, places to get books you can read, and scholarships and schemes for students with disabilities. <a href="resources.html">Open the resources.</a> <a href="student-links.html">Scholarships and exam links.</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="games" class="card no-print" tabindex="-1" aria-labelledby="gamesTitle">
+    <h2 id="gamesTitle">Games</h2>
+    <p>Games to be played by ear, with the keyboard alone. The board is spoken, every move is announced, and nothing here depends on seeing the screen or on quick timing.</p>
+    <ul class="cards">
+      <li class="mini-card">
+        <h3>Chess against the computer</h3>
+        <p>A simple opponent, labelled as simple. You play the white pieces. The whole board can be described with one key, and a move that is not allowed is refused and explained.</p>
+        <p><a href="chess.html">Play chess</a></p>
+      </li>
+      <li class="mini-card">
+        <h3>Ludo against the computer</h3>
+        <p>Four tokens each and one dice. The roll, the moves you can make and where every token is are said in words.</p>
+        <p><a href="ludo.html">Play Ludo</a></p>
+      </li>
+      <li class="mini-card">
+        <h3>Penalty shoot-out</h3>
+        <p>Five kicks each, then sudden death. You choose where to shoot and where to dive, and every kick is said in words. No timing.</p>
+        <p><a href="football.html">Take a penalty</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="poems" class="card" tabindex="-1" aria-labelledby="poemsTitle">
+    <h2 id="poemsTitle">Poems and notes</h2>
+    <p>I write Hindi poems. I am making one video for each poem, and the videos go on my YouTube channel.</p>
+    <p class="link-para"><a class="big-link" href="poems.html">Read my poems</a></p>
+    <p>Each poem video shows the poem on the screen, a few lines at a time. So you can follow it without sound, and a screen reader can read the text on the screen.</p>
+    <p>My study notes and learning material for blind and low-vision students go on the same channel.</p>
+    <p class="link-para"><a class="big-link" href="https://www.youtube.com/@RaushanKumar-gh4xx" target="_blank" rel="noopener noreferrer">Open my YouTube channel<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <p class="small-note">There is no audio and no video on this website itself. Everything here is text.</p>
+  </section>
+
+  <section id="resources" class="card" tabindex="-1" aria-labelledby="resTitle">
+    <h2 id="resTitle">Resources for blind and low-vision students</h2>
+    <p>Free screen readers, places to get books you can read, scholarships for students with disabilities, and government schemes.</p>
+    <p class="link-para"><a class="big-link" href="resources.html">Open the resources page</a></p>
+    <p>For scholarships, free books and courses, and the exam sites students need, use the <a href="student-links.html">student links page</a>.</p>
+  </section>
+
+  <section id="calculator" class="card no-print" tabindex="-1" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">Accessible calculator</h2>
+    <p id="calcHelp">Type a sum, for example <code>12*4</code>, then press Enter. You can also use the buttons below. Numbers, plus, minus, multiply, divide, percent and brackets are allowed.</p>
+
+    <div class="calc">
+      <label for="calcExpression">Expression</label>
+      <input id="calcExpression" class="display" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="calcHelp" placeholder="0">
+
+      <p class="calc-result">
+        <span class="calc-result-label">Result</span>
+        <output id="calcResult" for="calcExpression" aria-live="polite" aria-atomic="true">—</output>
+      </p>
+
+      <div class="keys" role="group" aria-label="Calculator keys">
+        <button type="button" class="calc-btn" data-value="7">7</button>
+        <button type="button" class="calc-btn" data-value="8">8</button>
+        <button type="button" class="calc-btn" data-value="9">9</button>
+        <button type="button" class="calc-btn" data-value="/" aria-label="divide">÷</button>
+        <button type="button" class="calc-btn" data-value="4">4</button>
+        <button type="button" class="calc-btn" data-value="5">5</button>
+        <button type="button" class="calc-btn" data-value="6">6</button>
+        <button type="button" class="calc-btn" data-value="*" aria-label="multiply">×</button>
+        <button type="button" class="calc-btn" data-value="1">1</button>
+        <button type="button" class="calc-btn" data-value="2">2</button>
+        <button type="button" class="calc-btn" data-value="3">3</button>
+        <button type="button" class="calc-btn" data-value="-" aria-label="minus">−</button>
+        <button type="button" class="calc-btn" data-value="0">0</button>
+        <button type="button" class="calc-btn" data-value="." aria-label="decimal point">.</button>
+        <button type="button" class="calc-btn" data-value="=" aria-label="equals">=</button>
+        <button type="button" class="calc-btn" data-value="+" aria-label="plus">+</button>
+        <button type="button" class="calc-btn" data-value="(" aria-label="open bracket">(</button>
+        <button type="button" class="calc-btn" data-value=")" aria-label="close bracket">)</button>
+        <button type="button" class="calc-btn" data-value="%" aria-label="percent">%</button>
+        <button type="button" class="calc-btn" data-action="backspace" aria-label="Backspace">Back</button>
+        <button type="button" class="calc-btn wide" data-value="C" aria-label="clear">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dictionary" class="card no-print" tabindex="-1" aria-labelledby="dictTitle">
+    <h2 id="dictTitle">Dictionary</h2>
+    <p id="dictHelp">Type an English word and press Enter or the Search button. When you are online you get full meanings, examples and a pronunciation recording. When you are offline you get a short meaning from a built-in list of <span id="offlineCount">some</span> words.</p>
+
+    <div class="dict">
+      <label for="dictWord">Word</label>
+      <div class="row">
+        <input id="dictWord" type="text" autocomplete="off" spellcheck="false" aria-describedby="dictHelp" placeholder="For example: courage">
+        <button type="button" id="dictSearchBtn">Search</button>
+      </div>
+      <div id="dictResults" class="results" tabindex="-1" aria-label="Dictionary result"></div>
+    </div>
+  </section>
+
+  <section id="admission" class="card no-print" tabindex="-1" aria-labelledby="admissionTitle">
+    <h2 id="admissionTitle">English class admission form</h2>
+
+    <h3>What the class is</h3>
+    <ul class="plain">
+      <li>Levels: beginner, intermediate and advanced.</li>
+      <li>Format: online, or in person in Delhi.</li>
+      <li>For times, cost and the next start date, ask me on WhatsApp or in this form.</li>
+    </ul>
+
+    <p id="admissionHelp">Fill this in and press Submit. Your email app opens with everything already written, so you only have to press Send. Nothing is stored on this page, and nothing is sent anywhere until you send that email.</p>
+
+    <noscript>
+      <p><strong>This form needs JavaScript to build your email.</strong> You can email me directly instead:
+        <a href="mailto:raushankumar400@outlook.com">raushankumar400@outlook.com</a>.</p>
+    </noscript>
+
+    <form id="admissionForm" aria-describedby="admissionHelp" novalidate>
+      <fieldset>
+        <legend>Personal information</legend>
+
+        <p class="field">
+          <label for="fullName">Full name <span class="req">(required)</span></label>
+          <input type="text" id="fullName" name="name" autocomplete="name" required aria-describedby="fullNameErr">
+          <span class="error" id="fullNameErr"></span>
+        </p>
+
+        <p class="field">
+          <label for="age">Age <span class="req">(required)</span></label>
+          <input type="number" id="age" name="age" min="5" max="120" inputmode="numeric" required aria-describedby="ageErr">
+          <span class="error" id="ageErr"></span>
+        </p>
+
+        <p class="field">
+          <label for="email">Email address <span class="req">(required)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailErr">
+          <span class="error" id="emailErr"></span>
+        </p>
+
+        <p class="field">
+          <label for="phone">Phone number <span class="req">(required)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phoneErr">
+          <span class="error" id="phoneErr"></span>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Class preferences</legend>
+
+        <p class="field">
+          <label for="level">Level <span class="req">(required)</span></label>
+          <select id="level" name="level" required aria-describedby="levelErr">
+            <option value="">Choose a level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+          <span class="error" id="levelErr"></span>
+        </p>
+
+        <fieldset class="nested">
+          <legend>Preferred mode of class <span class="req">(required)</span></legend>
+          <p class="radio-row">
+            <input type="radio" id="modeOnline" name="mode" value="Online" required aria-describedby="modeErr">
+            <label for="modeOnline">Online</label>
+
+            <input type="radio" id="modeOffline" name="mode" value="Offline">
+            <label for="modeOffline">In person</label>
+          </p>
+          <span class="error" id="modeErr"></span>
+        </fieldset>
+      </fieldset>
+
+      <fieldset>
+        <legend>Additional information</legend>
+
+        <p class="field">
+          <label for="experience">Previous experience with English</label>
+          <textarea id="experience" name="experience" rows="3"></textarea>
+        </p>
+
+        <p class="field">
+          <label for="goals">What you want to learn</label>
+          <textarea id="goals" name="goals" rows="3"></textarea>
+        </p>
+      </fieldset>
+
+      <button type="submit" class="btn-primary">Submit</button>
+
+      <div id="admissionStatus" class="form-status"></div>
+
+      <div id="admissionHandoff" class="handoff" hidden>
+        <h3 tabindex="-1">Your email is ready to send</h3>
+        <p>Your email app should have opened with the message below. If it did not open, use this link:</p>
+        <p><a id="mailtoLink" href="mailto:raushankumar400@outlook.com">Open the email with my details filled in</a></p>
+        <p>Or copy the text below and email it to
+          <a href="mailto:raushankumar400@outlook.com">raushankumar400@outlook.com</a>.</p>
+        <label for="handoffText">Your message in plain text</label>
+        <textarea id="handoffText" rows="8" readonly></textarea>
+      </div>
+    </form>
+  </section>
+
+  <section id="contact" class="card" tabindex="-1" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">Contact</h2>
+    <p class="fastest">Email is the way to reach me.</p>
+    <ul class="contact-list">
+      <li><a class="big-link" href="mailto:raushankumar400@outlook.com">Email me<span class="sr-only"> (opens your email app)</span></a></li>
+      <li>Email, Outlook: <a href="mailto:raushankumar400@outlook.com">raushankumar400@outlook.com</a></li>
+    </ul>
+    <p class="no-print" id="copyHint">Copy an address to paste it somewhere else:</p>
+    <div class="copy-row no-print" role="group" aria-labelledby="copyHint">
+      <button type="button" class="btn-secondary" data-copy="raushankumar400@outlook.com">Copy Outlook address</button>
+    </div>
+  </section>
+
+  <section id="privacy" class="card" tabindex="-1" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Privacy note</h2>
+    <p>The form on this page does not send anything to a server. It writes your answers into an email and opens your own email app. Nothing is stored on this website.</p>
+    <p>If you do not send that email, I never see your answers. Nothing is saved when you leave the page.</p>
+    <p>This site does not use cookies to track you. It does not collect anything about you.</p>
+    <p>Your browser remembers three things for you: the theme, the contrast and the text size you chose. They stay on your own device. Clearing your browser data removes them.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

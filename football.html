@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Penalty shoot-out against the computer — Raushan Kumar</title>
+
+<meta name="description" content="A penalty shoot-out played with the keyboard alone. You choose where to shoot and where to dive, and every kick is said in words. No timing.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="hi" href="football-hi.html">
+<link rel="alternate" hreflang="en" href="football.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Penalty shoot-out against the computer — Raushan Kumar">
+<meta property="og:description" content="A penalty shoot-out played with the keyboard alone. You choose where to shoot and where to dive, and every kick is said in words. No timing.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Penalty shoot-out against the computer — Raushan Kumar">
+<meta name="twitter:description" content="A penalty shoot-out played with the keyboard alone. You choose where to shoot and where to dive, and every kick is said in words. No timing.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/football.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/football.html">
+<link rel="stylesheet" href="style.css">
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="football-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+    <p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Penalty shoot-out against the computer</h1>
+  <p class="lead">Five penalties each, then sudden death. You choose where to shoot and where to dive. Every kick is decided by your choice and said in words, and nothing depends on how fast you press.</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play, in short</h2>
+    <ol class="plain">
+      <li>Press Tab until you hear "Penalty shoot-out".</li>
+      <li>Press a number from 1 to 6 to choose a zone: 1 bottom left, 2 bottom centre, 3 bottom right, 4 top left, 5 top centre, 6 top right.</li>
+      <li>You shoot first. The keeper dives, and the result is said. Then you are the keeper and choose where to dive.</li>
+      <li>Five kicks each. If the scores are level after five, sudden death: one kick each until one side is ahead.</li>
+      <li>Press B at any time to hear the score and what to do next.</li>
+    </ol>
+
+    <h3>Keys</h3>
+    <ul class="plain keys-list">
+      <li><kbd>1</kbd> to <kbd>6</kbd> choose a zone, both when you shoot and when you dive.</li>
+      <li><kbd>B</kbd> or <kbd>S</kbd> gives the score, the round, and what to do next.</li>
+      <li><kbd>N</kbd> starts a new shoot-out.</li>
+    </ul>
+
+    <p>The keeper dives low more often than high. That is the only pattern in the game, and everything else is chance. You can use it.</p>
+    <p>There is no timing at all: nothing happens until you press a number.</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">The goal</h2>
+    <p id="footballIntro">The score, the round and the six zones of the goal. The goal is drawn below with the zones numbered, and every zone is also named in words, so nothing depends on seeing it.</p>
+
+    <p class="game-message" id="footballMessage" aria-hidden="true">Press Tab to the pitch, then a number from 1 to 6 to choose a zone.</p>
+
+    <div id="footballBoard" class="pitch" role="application" tabindex="0"
+         aria-label="Penalty shoot-out. Number keys 1 to 6 choose a zone, both when you shoot and when you dive. B gives the score and the round. N starts a new game."
+         aria-describedby="footballIntro">
+      <p class="score-line" aria-hidden="true"><span>You <strong id="scoreYou">0</strong></span><span>The computer <strong id="scoreComp">0</strong></span></p>
+      <p class="round-line" id="footballRound" aria-hidden="true">Round 1 &mdash; you shoot</p>
+      <div class="goal" aria-hidden="true">
+        <div class="goal-zone"><span class="zone-n">4</span><small>top left</small></div>
+        <div class="goal-zone"><span class="zone-n">5</span><small>top centre</small></div>
+        <div class="goal-zone"><span class="zone-n">6</span><small>top right</small></div>
+        <div class="goal-zone"><span class="zone-n">1</span><small>bottom left</small></div>
+        <div class="goal-zone"><span class="zone-n">2</span><small>bottom centre</small></div>
+        <div class="goal-zone"><span class="zone-n">3</span><small>bottom right</small></div>
+      </div>
+      <p class="last-line" id="footballLast" aria-hidden="true"></p>
+    </div>
+
+    <div class="game-buttons" role="group" aria-label="Game controls">
+      <button type="button" data-kick="1">1 bottom left</button>
+      <button type="button" data-kick="2">2 bottom centre</button>
+      <button type="button" data-kick="3">3 bottom right</button>
+      <button type="button" data-kick="4">4 top left</button>
+      <button type="button" data-kick="5">5 top centre</button>
+      <button type="button" data-kick="6">6 top right</button>
+      <button type="button" data-kick="status">Score and state (B)</button>
+      <button type="button" data-kick="new">New game (N)</button>
+    </div>
+
+    <noscript>
+      <p><strong>This game needs JavaScript.</strong> The six zones are named above, and the rules are the same with a real ball.</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">About this game</h2>
+    <ul class="plain">
+      <li>Every kick is a choice you make, not a reaction. There is no timer and no fast pressing.</li>
+      <li>The keeper and the computer's shots are chosen at random, except that the keeper dives low more often than high, which the page says.</li>
+      <li>There is no undo: a penalty that has been taken cannot be taken back.</li>
+      <li>The score shown is this shoot-out only. No scores are saved, there is no leaderboard, and nothing is kept between visits.</li>
+      <li>One page, no pictures, no sound files and no other website. It works with no internet connection.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-football.js"></script>
+</body>
+</html>

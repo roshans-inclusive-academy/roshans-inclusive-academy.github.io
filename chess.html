@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Chess against the computer — Raushan Kumar</title>
+
+<meta name="description" content="A simple game of chess that works with the keyboard alone. The board is spoken, every move is announced, and an illegal move is refused with the reason.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="hi" href="chess-hi.html">
+<link rel="alternate" hreflang="en" href="chess.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Chess against the computer — Raushan Kumar">
+<meta property="og:description" content="A simple game of chess that works with the keyboard alone. The board is spoken, every move is announced, and an illegal move is refused with the reason.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chess against the computer — Raushan Kumar">
+<meta name="twitter:description" content="A simple game of chess that works with the keyboard alone. The board is spoken and every move is announced.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/chess.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/chess.html">
+<link rel="stylesheet" href="style.css">
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="chess-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+    <p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Chess against the computer</h1>
+  <p class="lead">A simple game of chess you can play with the keyboard alone. The board is spoken, every move is announced, and a move that is not allowed is refused and explained.</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play, in short</h2>
+    <ol class="plain">
+      <li>Press Tab until you hear "Chess board". The board is one place on the page, not 64 separate buttons.</li>
+      <li>Use the arrow keys to move around it. Each square is said as you land on it.</li>
+      <li>On one of your pieces, press Enter to pick it up. You hear the squares it can move to.</li>
+      <li>Move with the arrow keys to one of those squares and press Enter again. Your move is played, and the computer answers.</li>
+      <li>Press B at any time to hear the whole board in words.</li>
+    </ol>
+
+    <h3>Keys</h3>
+    <ul class="plain keys-list">
+      <li><kbd>Arrow keys</kbd> move around the board, one square at a time.</li>
+      <li><kbd>Enter</kbd> or <kbd>Space</kbd> picks up the piece you are on, and then plays the move on the square you are on.</li>
+      <li><kbd>Escape</kbd> puts a picked-up piece back.</li>
+      <li><kbd>B</kbd> describes the whole board: your pieces, the computer's pieces, whose turn it is, and what has been taken.</li>
+      <li><kbd>L</kbd> lists every move you are allowed to make.</li>
+      <li><kbd>W</kbd> tells you where you are and what the piece under you can do.</li>
+      <li><kbd>S</kbd> tells you the state of the game: the move number, whose turn it is, and whether your king is in check.</li>
+      <li><kbd>U</kbd> takes back your last move and the computer's reply.</li>
+      <li><kbd>R</kbd> starts a new game.</li>
+      <li><kbd>Home</kbd> and <kbd>End</kbd> jump to the first or the last square in the row.</li>
+    </ul>
+
+    <p>You play the white pieces and you move first. When one of your pawns reaches the last row it becomes a queen.</p>
+    <p><strong>The computer plays at a simple level.</strong> It looks one move ahead: it sees a capture and the answer to it, and it misses plans. It is not a strong opponent.</p>
+    <p>There is no timer and there is no sound. Nothing moves until you press a key.</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">The board</h2>
+    <p id="chessIntro">You are the white pieces, at the bottom. The computer is the black pieces, at the top. Rows are numbered 8 at the top down to 1 at the bottom, and columns are lettered a to h from left to right, as on a printed board.</p>
+
+    <p class="game-message" id="chessMessage" aria-hidden="true">Press Tab to the board, then use the arrow keys. Press B to hear the whole board.</p>
+
+    <div id="chessBoard" class="board" role="application" tabindex="0"
+         aria-label="Chess board. Arrow keys move around the board. Enter picks up a piece, and Enter again plays the move. B describes the whole board, L lists your legal moves, W says where you are, S gives the game status, U undoes, R starts again."
+         aria-describedby="chessIntro"></div>
+
+    <div class="game-buttons" role="group" aria-label="Game controls">
+      <button type="button" data-chess="describe">Describe the board (B)</button>
+      <button type="button" data-chess="moves">My legal moves (L)</button>
+      <button type="button" data-chess="where">Where am I (W)</button>
+      <button type="button" data-chess="status">Game status (S)</button>
+      <button type="button" data-chess="undo">Undo (U)</button>
+      <button type="button" data-chess="restart">Start again (R)</button>
+    </div>
+
+    <h3>The board as words</h3>
+    <p class="small-note">The same board as above, in words, so you can read it line by line. It changes after every move.</p>
+    <div id="chessTextBoard" class="text-board" aria-label="The board in words, row by row"></div>
+
+    <noscript>
+      <p><strong>This game needs JavaScript.</strong> The instructions above still work: they are the same game, on a printed board. If you cannot use JavaScript, tell me and I will find another way.</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">About this game</h2>
+    <ul class="plain">
+      <li>The opponent is simple, and it is labelled as simple. It looks one move ahead.</li>
+      <li>Every move is checked by the game before it is played. An illegal move is refused, and the reason is said in words.</li>
+      <li>The game is one page with no pictures, no sound files and no other website. It works with no internet connection.</li>
+      <li>There are no scores, no leaderboards and no statistics anywhere on this page. Nothing is saved between visits.</li>
+      <li>Everything is done with the keyboard. The mouse works too, but it is never needed.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-chess.js"></script>
+</body>
+</html>

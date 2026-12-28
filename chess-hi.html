@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>कंप्यूटर के साथ शतरंज — रौशन कुमार</title>
+
+<meta name="description" content="शतरंज का एक आसान खेल, जो सिर्फ़ कीबोर्ड से चलता है। बोर्ड सुनाया जाता है, हर चाल बताई जाती है, और जो चाल जायज़ नहीं है वह रुककर कारण बताती है।">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="en" href="chess.html">
+<link rel="alternate" hreflang="hi" href="chess-hi.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="कंप्यूटर के साथ शतरंज — रौशन कुमार">
+<meta property="og:description" content="शतरंज का एक आसान खेल, जो सिर्फ़ कीबोर्ड से चलता है। बोर्ड सुनाया जाता है और हर चाल बताई जाती है।">
+<meta property="og:locale" content="hi_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="कंप्यूटर के साथ शतरंज — रौशन कुमार">
+<meta name="twitter:description" content="शतरंज का एक आसान खेल, जो सिर्फ़ कीबोर्ड से चलता है। बोर्ड सुनाया जाता है और हर चाल बताई जाती है।">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/chess-hi.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/chess-hi.html">
+<link rel="stylesheet" href="style.css">
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="chess.html" lang="en" hreflang="en">Read in English</a></p>
+    <p class="site-name"><a href="index-hi.html">रौशन कुमार <span class="alt-name" lang="en">Raushan Kumar</span></a></p>
+    <p class="tagline">विद्यार्थी, कवि और शिक्षक</p>
+
+    <nav class="site-nav" aria-label="मुख्य मेन्यू">
+      <ul>
+        <li><a href="index-hi.html">मुख्य पृष्ठ</a></li>
+        <li><a href="index-hi.html#about">परिचय</a></li>
+        <li><a href="index-hi.html#skills">कौशल</a></li>
+        <li><a href="index-hi.html#projects">परियोजनाएँ</a></li>
+        <li><a href="index-hi.html#poems">कविता और नोट्स</a></li>
+        <li><a href="poems-hi.html">कविताएँ</a></li>
+        <li><a href="student-links-hi.html">छात्र लिंक</a></li>
+        <li><a href="resume-hi.html">रिज़्यूमे बनाइए</a></li>
+        <li><a href="resources-hi.html">संसाधन</a></li>
+        <li><a href="index-hi.html#games">खेल</a></li>
+        <li><a href="index-hi.html#contact">संपर्क</a></li>
+        <li><a href="accessibility-hi.html">सुगम्यता</a></li>
+        <li><a href="plain-hi.html">सादा पाठ</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; दिल्ली, भारत
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="दिखावट की सेटिंग">
+    <button type="button" id="incFont" aria-label="अक्षर बड़े करें">A+</button>
+    <button type="button" id="decFont" aria-label="अक्षर छोटे करें">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">गहरा रंग</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">अधिक कंट्रास्ट</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">आवाज़ में सुनाएँ</button>
+    <button type="button" id="printBtn">प्रिंट करें या PDF बनाएँ</button>
+    <p id="speechNote" class="toolbar-note">यह बटन हर संदेश को आवाज़ में पढ़ता है। यह शुरू में बंद रहता है, ताकि आपके स्क्रीन रीडर के ऊपर न बोले।</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">कंप्यूटर के साथ शतरंज</h1>
+  <p class="lead">शतरंज का एक आसान खेल, जो सिर्फ़ कीबोर्ड से चलता है। बोर्ड सुनाया जाता है, हर चाल बताई जाती है, और जो चाल जायज़ नहीं है वह रुक जाती है और उसका कारण बताया जाता है।</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">कैसे खेलें, छोटी बातों में</h2>
+    <ol class="plain">
+      <li><span lang="en">Tab</span> दबाते रहिए जब तक "शतरंज का बोर्ड" सुनाई न दे। बोर्ड पेज पर एक ही जगह है, 64 अलग बटन नहीं।</li>
+      <li>तीर के बटनों से बोर्ड पर घूमिए। जिस खाने पर जाएँगे, वह सुनाया जाएगा।</li>
+      <li>अपने किसी मोहरे पर <kbd lang="en">Enter</kbd> दबाइए, मोहरा उठ जाएगा। जिन खानों पर वह जा सकता है, वे सुनाए जाएँगे।</li>
+      <li>तीर के बटनों से उनमें से किसी खाने पर जाइए, और फिर <kbd lang="en">Enter</kbd> दबाइए। आपकी चाल चलेगी और कंप्यूटर जवाब देगा।</li>
+      <li>कभी भी <kbd lang="en">B</kbd> दबाकर पूरा बोर्ड शब्दों में सुन सकते हैं।</li>
+    </ol>
+
+    <h3>बटन</h3>
+    <ul class="plain keys-list">
+      <li><kbd lang="en">Arrow keys</kbd> यानी तीर के बटन: बोर्ड पर एक-एक खाना आगे-पीछे चलिए।</li>
+      <li><kbd lang="en">Enter</kbd> या <kbd lang="en">Space</kbd>: जिस मोहरे पर हैं उसे उठाइए, और फिर जिस खाने पर हैं वहाँ चाल चल दीजिए।</li>
+      <li><kbd lang="en">Escape</kbd>: उठाया हुआ मोहरा वापस रख दीजिए।</li>
+      <li><kbd lang="en">B</kbd>: पूरा बोर्ड बताइए — आपके मोहरे, कंप्यूटर के मोहरे, किसकी बारी है, और क्या-क्या मारा गया।</li>
+      <li><kbd lang="en">L</kbd>: आपकी सारी जायज़ चालें गिनकर सुनाइए।</li>
+      <li><kbd lang="en">W</kbd>: आप किस खाने पर हैं, और वहाँ का मोहरा क्या कर सकता है।</li>
+      <li><kbd lang="en">S</kbd>: खेल की हालत — चाल का नंबर, किसकी बारी है, और आपका राजा शह में है या नहीं।</li>
+      <li><kbd lang="en">U</kbd>: आपकी पिछली चाल और कंप्यूटर का जवाब वापस लीजिए।</li>
+      <li><kbd lang="en">R</kbd>: नया खेल शुरू कीजिए।</li>
+      <li><kbd lang="en">Home</kbd> और <kbd lang="en">End</kbd>: उसी पंक्ति के पहले या आख़िरी खाने पर जाइए।</li>
+    </ul>
+
+    <p>आप सफ़ेद मोहरे चलाते हैं और पहली चाल आपकी है। जब आपका कोई प्यादा आख़िरी पंक्ति तक पहुँचता है, तो वह वज़ीर बन जाता है।</p>
+    <p><strong>कंप्यूटर आसान स्तर पर खेलता है।</strong> यह एक चाल आगे देखता है: मोहरा मारना और उसका जवाब देख लेता है, पर योजनाएँ नहीं देख पाता। यह तगड़ा खिलाड़ी नहीं है।</p>
+    <p>कोई टाइमर नहीं है और कोई आवाज़ नहीं है। जब तक आप कोई बटन नहीं दबाएँगे, कुछ नहीं चलेगा।</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">बोर्ड</h2>
+    <p id="chessIntro">आप सफ़ेद मोहरे हैं, नीचे। कंप्यूटर काले मोहरे हैं, ऊपर। पंक्तियाँ ऊपर से 8 से नीचे 1 तक गिनी जाती हैं, और कॉलम बाएँ से दाएँ <span lang="en">a</span> से <span lang="en">h</span> तक, जैसे छपे हुए बोर्ड पर होता है।</p>
+
+    <p class="game-message" id="chessMessage" aria-hidden="true"><span lang="en">Tab</span> दबाकर बोर्ड पर जाइए, फिर तीर के बटन चलाइए। पूरा बोर्ड सुनने के लिए <span lang="en">B</span> दबाइए।</p>
+
+    <div id="chessBoard" class="board" role="application" tabindex="0"
+         aria-label="शतरंज का बोर्ड। तीर के बटनों से बोर्ड पर चलिए। Enter से मोहरा उठाइए, और दोबारा Enter से चाल चलिए। B से पूरा बोर्ड सुनिए, L से अपनी जायज़ चालें, W से अपनी जगह, S से खेल की हालत, U से चाल वापस, R से नया खेल।"
+         aria-describedby="chessIntro"></div>
+
+    <div class="game-buttons" role="group" aria-label="खेल के बटन">
+      <button type="button" data-chess="describe">बोर्ड सुनाइए (B)</button>
+      <button type="button" data-chess="moves">मेरी जायज़ चालें (L)</button>
+      <button type="button" data-chess="where">मैं कहाँ हूँ (W)</button>
+      <button type="button" data-chess="status">खेल की हालत (S)</button>
+      <button type="button" data-chess="undo">चाल वापस (U)</button>
+      <button type="button" data-chess="restart">नया खेल (R)</button>
+    </div>
+
+    <h3>बोर्ड शब्दों में</h3>
+    <p class="small-note">ऊपर वाला ही बोर्ड, शब्दों में, ताकि आप उसे पंक्ति-दर-पंक्ति पढ़ सकें। हर चाल के बाद यह बदल जाता है।</p>
+    <div id="chessTextBoard" class="text-board" aria-label="बोर्ड शब्दों में, पंक्ति-दर-पंक्ति"></div>
+
+    <noscript>
+      <p><strong>यह खेल <span lang="en">JavaScript</span> के बिना नहीं चलता।</strong> ऊपर लिखे नियम वही हैं जो छपे हुए बोर्ड पर हैं। अगर <span lang="en">JavaScript</span> नहीं चला पा रहे, तो मुझे बताइए, मैं दूसरा तरीका निकालूँगा।</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">इस खेल के बारे में</h2>
+    <ul class="plain">
+      <li>सामने वाला खिलाड़ी आसान है, और पेज पर यह साफ़ लिखा है। यह एक चाल आगे देखता है।</li>
+      <li>हर चाल खेल खुद जाँचता है। जो चाल जायज़ नहीं है वह रुक जाती है, और कारण शब्दों में बताया जाता है।</li>
+      <li>यह एक ही पेज है। इसमें कोई तस्वीर, कोई आवाज़ की फ़ाइल और कोई दूसरी वेबसाइट नहीं है। बिना इंटरनेट भी चलता है।</li>
+      <li>इस पेज पर कोई स्कोर, कोई लीडरबोर्ड और कोई आँकड़े नहीं हैं। कुछ भी सहेजा नहीं जाता।</li>
+      <li>सब कुछ कीबोर्ड से होता है। माउस से भी हो सकता है, पर उसकी ज़रूरत नहीं।</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">आख़िरी बार बदला: <time datetime="2026-12-28">28 दिसंबर 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility-hi.html">सुगम्यता का बयान</a></li>
+      <li><a href="plain-hi.html">सादा पाठ</a></li>
+      <li><a href="index-hi.html#privacy">निजता नोट</a></li>
+      <li><a href="#top">ऊपर जाएँ</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> रौशन कुमार।</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-chess.js"></script>
+</body>
+</html>

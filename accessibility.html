@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Accessibility statement — Raushan Kumar</title>
+
+<meta name="description" content="What this website does for screen reader and keyboard users, how it was checked, what is not done yet, and how to report a problem.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<!-- The same page in the other language. -->
+<link rel="alternate" hreflang="hi" href="accessibility-hi.html">
+<link rel="alternate" hreflang="en" href="index.html">
+
+<!-- Link preview. og:url and og:image can be added once the site has a live address. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Accessibility statement — Raushan Kumar">
+<meta property="og:description" content="What this website does for screen reader and keyboard users, how it was checked, what is not done yet, and how to report a problem.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Accessibility statement — Raushan Kumar">
+<meta name="twitter:description" content="What this website does for screen reader and keyboard users, how it was checked, what is not done yet, and how to report a problem.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<!-- The live address of this page, once the site is published. -->
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/accessibility.html">
+<meta property="og:url" content="https://roshans-inclusive-academy.github.io/accessibility.html">
+<link rel="stylesheet" href="style.css">
+
+
+<!-- Applies the saved theme and text size before the page paints, so nothing flashes or resets. -->
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="accessibility-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+<p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="accessibility.html" aria-current="page">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Accessibility statement</h1>
+  <p class="lead">This website is built so that a blind visitor can use it with a screen reader, and so that everyone else can use it too. This page says what I did, how I checked it, what does not work yet, and how to tell me about a problem.</p>
+  <section class="card" tabindex="-1" aria-labelledby="doneT">
+    <h2 id="doneT">What this site does</h2>
+    <ul class="plain">
+      <li>Language: every page exists in English and in Hindi. Each one has its own address, and a plain link at the top switches between them. Each page is marked with its own language, and English words inside a Hindi page are marked as English.</li>
+      <li>Keyboard: every link, button and field works with the keyboard alone, in a sensible order. The first thing you reach is Skip to main content.</li>
+      <li>Focus: whatever has the keyboard shows a thick outline, in both the light and the dark theme, so you can always see where you are.</li>
+      <li>Zoom and small screens: the page works at 200 percent zoom and at 320 pixels wide. Nothing is cut off and nothing scrolls sideways.</li>
+      <li>Not colour alone: every state also has a word. A field with a problem is marked in words, the menu item for the page you are on says current page, and links are underlined.</li>
+      <li>Text size: the buttons near the top make the text bigger or smaller, and the page respects the text size you already set in your browser.</li>
+      <li>High contrast: the button near the top switches the whole page to black on white, with yellow for links and for focus. It is remembered between visits, and it works with either theme.</li>
+      <li>Touch: every button, link and field is at least 44 by 44 pixels on a phone.</li>
+      <li>Simple language: short sentences. No figures or claims that I cannot check.</li>
+      <li>Audio and video: there is none on this website, so nothing here needs a caption. The videos are on YouTube, which has its own controls. The poem videos show the poem as text on the screen.</li>
+      <li>Plain text version: the footer of every page links to a plain text version, with the same information and no design at all, for older screen readers and slow connections.</li>
+      <li>Light: no images, no external fonts, no frameworks. The whole site is a few small files, so it opens on a slow connection.</li>
+      <li>The form: every field has its own message, the number of problems is read out, and focus moves to the first problem.</li>
+      <li>The resume builder: every field has a label, the whole page works from the keyboard alone, and the resume itself is written out as ordinary headings and lists, so a screen reader reads it in the right order. When you print, only the resume is printed.</li>
+      <li>The student links page: every link says in one line what it is for, the search box narrows the list as you type, and the number of links showing is read out.</li>
+          <li>Games: chess, Ludo and the penalty shoot-out are played with the keyboard alone. Each board is one place on the page, so it is one Tab stop, not sixty-four. The board, every move, every refusal and the game status can all be heard in words, and nothing depends on colour, on sound or on speed.</li>
+    </ul>
+  </section>
+  <section class="card" tabindex="-1" aria-labelledby="testedT">
+    <h2 id="testedT">How I checked it</h2>
+    <ul class="plain">
+      <li>I read the pages the way a screen reader reads them: every control has a name, the headings run in order from level 1 to level 3, and the reading order is the same as the order on the screen.</li>
+      <li>I used the whole site with the keyboard alone, from the skip link to the form.</li>
+      <li>I checked the contrast of the text colours in both themes.</li>
+      <li>Every link on the student links page was opened and checked that it loads and that it belongs to the organisation it names. Links that could not be verified are not on the page.</li>
+      <li>The resume builder was used with the keyboard alone, printed to a PDF, and the result read through the accessibility tree.</li>
+      <li>The high contrast view and the dark theme were switched on, at 200 percent zoom and at 320 pixels wide, on every page.</li>
+      <li>I checked the layout at 320 pixels wide and at 200 percent zoom, with nothing cut off.</li>
+      <li>I checked that the page asks no other website for anything, except the online dictionary when you search a word.</li>
+          <li>I played all three games with the keyboard alone, in English and in Hindi, at 200 percent zoom and at 320 pixels wide, and read the board, the move announcements and the refusals through the accessibility tree.</li>
+    </ul>
+  </section>
+  <section class="card" tabindex="-1" aria-labelledby="notT">
+    <h2 id="notT">What is not done yet</h2>
+    <ul class="plain">
+      <li>I have not tried this site with every screen reader on every phone. If something does not work with yours, please tell me.</li>
+      <li>The online dictionary needs an internet connection. Without one it uses a short list of common words built into the page.</li>
+      <li>The calculator and the dictionary are extra tools. You do not need them to read the page.</li>
+    </ul>
+  </section>
+  <section class="card" tabindex="-1" aria-labelledby="reportT">
+    <h2 id="reportT">How to report a problem</h2>
+    <p>Tell me four things: which page, what you did, what happened, and which screen reader and browser you use.</p>
+    <ul class="contact-list">
+      <li><a href="mailto:raushankumar400@outlook.com">raushankumar400@outlook.com</a></li>
+    </ul>
+    <p>I will reply as soon as I can.</p>
+  </section>
+  <section class="card" tabindex="-1" aria-labelledby="stmtT">
+    <h2 id="stmtT">About this statement</h2>
+    <p>I wrote this statement on 25 December 2026. It describes the site as it is today.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="index.html#privacy">Privacy note</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
