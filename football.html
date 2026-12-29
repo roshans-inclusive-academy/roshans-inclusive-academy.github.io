@@ -67,11 +67,13 @@
         <li><a href="index.html#poems">Poems and notes</a></li>
         <li><a href="poems.html">Poems</a></li>
         <li><a href="dictionary.html">Dictionary</a></li>
+        <li><a href="books.html">Books</a></li>
         <li><a href="student-links.html">Student links</a></li>
         <li><a href="resume.html">Resume builder</a></li>
         <li><a href="resources.html">Resources</a></li>
-        <li><a href="index.html#games">Games</a></li>
+        <li><a href="games.html">Games</a></li>
         <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
         <li><a href="accessibility.html">Accessibility</a></li>
         <li><a href="plain.html">Plain text</a></li>
       </ul>
@@ -135,15 +137,16 @@
       <p class="score-line" aria-hidden="true"><span>You <strong id="scoreYou">0</strong></span><span>The computer <strong id="scoreComp">0</strong></span></p>
       <p class="round-line" id="footballRound" aria-hidden="true">Round 1 &mdash; you shoot</p>
       <div class="goal" aria-hidden="true">
-        <div class="goal-zone"><span class="zone-n">4</span><small>top left</small></div>
-        <div class="goal-zone"><span class="zone-n">5</span><small>top centre</small></div>
-        <div class="goal-zone"><span class="zone-n">6</span><small>top right</small></div>
-        <div class="goal-zone"><span class="zone-n">1</span><small>bottom left</small></div>
-        <div class="goal-zone"><span class="zone-n">2</span><small>bottom centre</small></div>
-        <div class="goal-zone"><span class="zone-n">3</span><small>bottom right</small></div>
+        <div class="goal-zone" data-zone="4"><span class="zone-n">4</span><small>top left</small></div>
+        <div class="goal-zone" data-zone="5"><span class="zone-n">5</span><small>top centre</small></div>
+        <div class="goal-zone" data-zone="6"><span class="zone-n">6</span><small>top right</small></div>
+        <div class="goal-zone" data-zone="1"><span class="zone-n">1</span><small>bottom left</small></div>
+        <div class="goal-zone" data-zone="2"><span class="zone-n">2</span><small>bottom centre</small></div>
+        <div class="goal-zone" data-zone="3"><span class="zone-n">3</span><small>bottom right</small></div>
       </div>
       <p class="last-line" id="footballLast" aria-hidden="true"></p>
     </div>
+    <p class="ludoboard-note">A zone in the goal can be tapped as well as the button. A circle shows where the ball went, and a square shows where the keeper dived.</p>
 
     <div class="game-buttons" role="group" aria-label="Game controls">
       <button type="button" data-kick="1">1 bottom left</button>
@@ -178,6 +181,7 @@
   <div class="wrap">
     <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
     <ul class="footer-links">
+      <li><a href="feedback.html">Tell me about a problem</a></li>
       <li><a href="accessibility.html">Accessibility statement</a></li>
       <li><a href="plain.html">Plain text version</a></li>
       <li><a href="index.html#privacy">Privacy note</a></li>

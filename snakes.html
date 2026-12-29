@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Snakes and ladders — Raushan Kumar</title>
+
+<meta name="description" content="Snakes and ladders for two: you against the computer. The board is drawn and numbered, every roll and every snake or ladder is said in words, and everything works from the keyboard or by touch.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="hi" href="snakes-hi.html">
+<link rel="alternate" hreflang="en" href="snakes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Snakes and ladders — Raushan Kumar">
+<meta property="og:description" content="Snakes and ladders for two: you against the computer, on a drawn board, with every roll said in words.">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/snakes.html">
+<link rel="stylesheet" href="style.css">
+
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="snakes-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+    <p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="dictionary.html">Dictionary</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Snakes and ladders</h1>
+  <p class="lead">You against the computer. Both start on square 1 and the first to land exactly on square 100 wins. Every roll, every square and every snake or ladder is said in words, and the board is drawn for anyone who can see it.</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play, in short</h2>
+    <ol class="plain">
+      <li>Press Tab to the board, or just use the buttons under it.</li>
+      <li>Press R, or press the Roll the dice button. You hear the number and where you land.</li>
+      <li>The computer rolls next, and its move is said too.</li>
+      <li>Press B at any time to hear where both of you are, and where every ladder and snake is.</li>
+    </ol>
+
+    <h3>Keys</h3>
+    <ul class="plain keys-list">
+      <li><kbd>R</kbd> rolls the dice for you.</li>
+      <li><kbd>B</kbd> describes the board: both positions, every ladder and every snake.</li>
+      <li><kbd>S</kbd> gives the state: both positions, and whose turn it is.</li>
+      <li><kbd>N</kbd> starts a new game.</li>
+    </ul>
+
+    <h3>The rules this game uses</h3>
+    <ul class="plain">
+      <li>Both of you start on square 1. One roll each, turn and turn about.</li>
+      <li>You must land exactly on 100. A roll that would take you past 100 does not move you, and the game says so.</li>
+      <li>A ladder takes you up from the square where it starts. A snake takes you down.</li>
+    </ul>
+
+    <p>Ladders: 1 to 38, 4 to 14, 9 to 31, 21 to 42, 28 to 84, 36 to 44, 51 to 67, 71 to 91, 80 to 100.</p>
+    <p>Snakes: 16 to 6, 47 to 26, 49 to 11, 56 to 53, 62 to 19, 64 to 60, 87 to 24, 93 to 73, 95 to 75, 98 to 78.</p>
+    <p>Each roll is a random number from 1 to 6. There is no timer, no sound and no score kept.</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">The board</h2>
+    <p id="snakeIntro">The board is numbered 1 at the bottom left to 100 at the top left, the same way as a printed board. Your token is the dark blue dot and the computer's is the dark red dot. A square with a ladder shows an up arrow and the square it leads to; a square with a snake shows a down arrow and the square it leads to.</p>
+
+    <p class="game-message" id="snakeMessage" aria-hidden="true">Press Tab to the board, then R to roll the dice. Press B to hear where everything is.</p>
+
+    <p class="dice-line" aria-hidden="true"><span class="dice-label">Dice</span> <span id="snakeDice" class="dice">–</span></p>
+
+    <div id="snakeBoard" class="snakeboard" role="application" tabindex="0"
+         aria-label="Snakes and ladders board. R rolls the dice. B describes the board, S gives the state, N starts a new game. The buttons under the board do the same things."
+         aria-describedby="snakeIntro"></div>
+    <p class="ludoboard-note">The board above is for the eye. Everything on it is also said in words.</p>
+
+    <div class="game-buttons" role="group" aria-label="Game controls">
+      <button type="button" data-snake="roll">Roll the dice (R)</button>
+      <button type="button" data-snake="describe">Describe the board (B)</button>
+      <button type="button" data-snake="status">State of the game (S)</button>
+      <button type="button" data-snake="new">New game (N)</button>
+    </div>
+
+    <h3>The position in words</h3>
+    <div id="snakeTextBoard" class="text-board" aria-label="Where both of you are, in words"></div>
+
+    <noscript>
+      <p><strong>This game needs JavaScript.</strong> The rules and the ladder and snake lists above are the same game with a real board and a real dice.</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">About this game</h2>
+    <ul class="plain">
+      <li>The computer rolls the same dice you do, with no advantage either way.</li>
+      <li>Every move is worked out by the game before it is said, and the result is always the same as the words.</li>
+      <li>One page, no pictures, no sound files and no other website. It works with no internet connection.</li>
+      <li>No scores are saved, there is no leaderboard, and nothing is kept between visits.</li>
+      <li>Keyboard, touch and mouse all work. Nothing needs a mouse and nothing needs speed.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-29">29 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="games.html">All the games</a></li>
+      <li><a href="feedback.html">Tell me about a problem</a></li>
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-snakes.js"></script>
+</body>
+</html>

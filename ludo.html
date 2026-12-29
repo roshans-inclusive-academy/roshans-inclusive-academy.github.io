@@ -67,11 +67,13 @@
         <li><a href="index.html#poems">Poems and notes</a></li>
         <li><a href="poems.html">Poems</a></li>
         <li><a href="dictionary.html">Dictionary</a></li>
+        <li><a href="books.html">Books</a></li>
         <li><a href="student-links.html">Student links</a></li>
         <li><a href="resume.html">Resume builder</a></li>
         <li><a href="resources.html">Resources</a></li>
-        <li><a href="index.html#games">Games</a></li>
+        <li><a href="games.html">Games</a></li>
         <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
         <li><a href="accessibility.html">Accessibility</a></li>
         <li><a href="plain.html">Plain text</a></li>
       </ul>
@@ -136,9 +138,12 @@
 
   <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
     <h2 id="playTitle">The board</h2>
-    <p id="ludoIntro">Your four tokens on the left, the computer's four on the right, and the dice at the top. The board on screen is a list, so nothing here depends on seeing a shape or a colour.</p>
+    <p id="ludoIntro">The board is drawn below, with your four tokens and the computer's four on it, and the dice at the top. Under the board the same eight tokens are written out in words, so nothing here depends on seeing a shape or a colour.</p>
 
     <p class="game-message" id="ludoMessage" aria-hidden="true">Press Tab to the board, then R to roll the dice. Press B to hear where every token is.</p>
+
+    <div id="ludoBoardVisual" class="ludoboard" aria-hidden="true"></div>
+    <p class="ludoboard-note">The board above is for the eye. Your tokens are the dark blue circles, numbered 1 to 4; the computer's are the dark red ones. Every position on it is also written out under the board.</p>
 
     <div id="ludoBoard" class="ludo" role="application" tabindex="0"
          aria-label="Ludo board. R rolls the dice. Number keys 1 to 4 choose a token, and Enter moves it. B describes the board, S gives the status, U undoes your last turn, N starts a new game."
@@ -184,7 +189,7 @@
       <li>Every roll and every move is checked by the game before it is played.</li>
       <li>One page, no pictures, no sound files and no other website. It works with no internet connection.</li>
       <li>No scores, no leaderboards, no statistics, and nothing is saved between visits.</li>
-      <li>Everything is done with the keyboard. The mouse works too, but it is never needed.</li>
+      <li>Everything works with the keyboard. A phone works by touch, with the buttons under the board. The mouse works too, but nothing needs it.</li>
     </ul>
   </section>
 
@@ -194,6 +199,7 @@
   <div class="wrap">
     <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
     <ul class="footer-links">
+      <li><a href="feedback.html">Tell me about a problem</a></li>
       <li><a href="accessibility.html">Accessibility statement</a></li>
       <li><a href="plain.html">Plain text version</a></li>
       <li><a href="index.html#privacy">Privacy note</a></li>

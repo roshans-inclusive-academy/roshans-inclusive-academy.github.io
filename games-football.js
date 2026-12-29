@@ -44,7 +44,9 @@
     comp: 0,
     phase: 'shoot',      /* shoot, keep, done */
     over: false,
-    last: ''
+    last: '',
+    ball: 0,             /* the zone the ball went to, for the eye */
+    keeper: 0            /* the zone the keeper dived to, for the eye */
   };
 
   var messageEl = document.getElementById('footballMessage');
@@ -77,6 +79,27 @@
                 : ('Round ' + game.round + ' — ' + (game.phase === 'shoot' ? 'you shoot' : 'you are the keeper')));
     }
     if (lastEl) { lastEl.textContent = game.last; }
+    marks();
+  }
+
+  /* Two small shapes on the goal, for anyone watching the screen:
+     a circle where the ball went, a square where the keeper dived. */
+  function marks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-zone]'), function (zone) {
+      var n = parseInt(zone.getAttribute('data-zone'), 10);
+      var old = zone.querySelectorAll('.mark');
+      Array.prototype.forEach.call(old, function (node) { zone.removeChild(node); });
+      if (game.ball === n) {
+        var ball = document.createElement('span');
+        ball.className = 'mark ball';
+        zone.appendChild(ball);
+      }
+      if (game.keeper === n) {
+        var keeper = document.createElement('span');
+        keeper.className = 'mark keeper';
+        zone.appendChild(keeper);
+      }
+    });
   }
 
   function choosePrompt() {
@@ -130,6 +153,8 @@
            (scored ? 'Goal.' : 'The keeper saved it.') + ' ' + scoreText() +
            ' Now you keep: the computer shoots. ');
       game.phase = 'keep';
+      game.ball = n;
+      game.keeper = keeper;
       render();
       say(text + choosePrompt());
       return;
@@ -144,6 +169,8 @@
            (saved ? 'आपने रोक लिया, गोल नहीं।' : 'गोल हो गया।') + ' ' + scoreText())
         : ('You dived ' + zoneName(n) + '. The computer shot ' + zoneName(shot) + '. ' +
            (saved ? 'You saved it, no goal.' : 'Goal for the computer.') + ' ' + scoreText());
+      game.ball = shot;
+      game.keeper = n;
       render();
       finishRound(out);
       return;
@@ -160,7 +187,7 @@
   }
 
   function newGame() {
-    game = { round: 1, you: 0, comp: 0, phase: 'shoot', over: false, last: '' };
+    game = { round: 1, you: 0, comp: 0, phase: 'shoot', over: false, last: '', ball: 0, keeper: 0 };
     render();
     say((hi() ? 'नया खेल। पेनल्टी शूटआउट, पहला प्रयास आपका। ' : 'New game. Penalty shoot-out, and you shoot first. ') + choosePrompt());
   }
@@ -183,6 +210,13 @@
     if (ch >= '1' && ch <= '6') { e.preventDefault(); choose(parseInt(ch, 10)); return; }
     if (ch === 'b' || ch === 's') { e.preventDefault(); status(); return; }
     if (ch === 'n') { e.preventDefault(); newGame(); return; }
+  });
+
+  /* A finger can tap the zone itself, not only the button under it. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-zone]'), function (zone) {
+    zone.addEventListener('click', function () {
+      choose(parseInt(zone.getAttribute('data-zone'), 10));
+    });
   });
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-kick]'), function (btn) {

@@ -32,6 +32,22 @@
     winner: ''
   };
 
+  /* The 52 squares of the track, in order, as [row, column] on a
+     15 by 15 board. Your start is the first, the computer's the 27th,
+     and each side turns into its own home column from its own tip. */
+  var PATH = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],
+    [14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],
+    [7,14],[6,14],[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],
+    [0,7],[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0]];
+
+  /* Where a token sits when it is still in the base, and where a finished
+     token sits in the middle. */
+  var BASE_SLOTS = {
+    you: [[11,1],[11,3],[13,1],[13,3]],
+    comp: [[1,10],[1,12],[3,10],[3,12]]
+  };
+  var HOME_SLOTS = { you: [7,6], comp: [7,8] };
+
   var snapshots = [];
   var selected = 1;
   var timer = null;
@@ -220,6 +236,73 @@
 
   function clone() { return JSON.parse(JSON.stringify(state)); }
 
+  var visualEl = document.getElementById('ludoBoardVisual');
+  var visualCells = {};
+
+  function buildBoardVisual() {
+    var r, c, cell, key;
+    if (!visualEl) { return; }
+    for (r = 0; r < 15; r += 1) {
+      for (c = 0; c < 15; c += 1) {
+        cell = document.createElement('div');
+        cell.className = 'lc blank';
+        key = r + ',' + c;
+        visualEl.appendChild(cell);
+        visualCells[key] = cell;
+      }
+    }
+    PATH.forEach(function (at, index) {
+      var el = visualCells[at[0] + ',' + at[1]];
+      if (!el) { return; }
+      el.className = 'lc path' + (isSafe(index) ? ' safe' : '');
+      el.setAttribute('data-square', String(index));
+    });
+    for (r = 1; r <= 5; r += 1) {
+      visualCells['7,' + r].className = 'lc home-you';
+      visualCells['7,' + (14 - r)].className = 'lc home-comp';
+    }
+    for (r = 9; r <= 14; r += 1) {
+      for (c = 0; c <= 5; c += 1) { visualCells[r + ',' + c].className = 'lc base-you'; }
+    }
+    for (r = 0; r <= 5; r += 1) {
+      for (c = 9; c <= 14; c += 1) { visualCells[r + ',' + c].className = 'lc base-comp'; }
+    }
+    for (r = 6; r <= 8; r += 1) {
+      for (c = 6; c <= 8; c += 1) { visualCells[r + ',' + c].className = 'lc center'; }
+    }
+  }
+
+  function tokenCell(side, i) {
+    var k = state.tokens[side][i];
+    if (k === -1) { return BASE_SLOTS[side][i]; }
+    if (k === HOME) { return HOME_SLOTS[side]; }
+    if (k >= 52) {
+      return side === 'you' ? [7, k - 51] : [7, 13 - (k - 52)];
+    }
+    return PATH[(startOf(side) + k) % TRACK];
+  }
+
+  function renderBoard() {
+    var key, cell, side, i, at, tok;
+    if (!visualEl) { return; }
+    for (key in visualCells) {
+      if (!Object.prototype.hasOwnProperty.call(visualCells, key)) { continue; }
+      visualCells[key].textContent = '';
+    }
+    ['you', 'comp'].forEach(function (who) {
+      for (i = 0; i < 4; i += 1) {
+        at = tokenCell(who, i);
+        if (!at) { continue; }
+        cell = visualCells[at[0] + ',' + at[1]];
+        if (!cell) { continue; }
+        tok = document.createElement('span');
+        tok.className = 'tok ' + who;
+        tok.textContent = String(i + 1);
+        cell.appendChild(tok);
+      }
+    });
+  }
+
   function render() {
     var i, li;
     if (diceEl) { diceEl.textContent = state.dice ? String(state.dice) : '–'; }
@@ -239,6 +322,7 @@
       if (!textRows[i]) { continue; }
       textRows[i].textContent = (i < 4 ? positionTextOwned('you', i) : positionTextOwned('comp', i - 4)) + '.';
     }
+    renderBoard();
   }
 
   function buildTextBoard() {
@@ -474,6 +558,8 @@
   }
 
   /* ---------- keys ---------- */
+  buildBoardVisual();
+
   boardEl.addEventListener('keydown', function (e) {
     if (e.ctrlKey || e.altKey || e.metaKey) { return; }
     var k = e.key;

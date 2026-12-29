@@ -67,11 +67,13 @@
         <li><a href="index.html#poems">Poems and notes</a></li>
         <li><a href="poems.html">Poems</a></li>
         <li><a href="dictionary.html">Dictionary</a></li>
+        <li><a href="books.html">Books</a></li>
         <li><a href="student-links.html">Student links</a></li>
         <li><a href="resume.html">Resume builder</a></li>
         <li><a href="resources.html">Resources</a></li>
-        <li><a href="index.html#games">Games</a></li>
+        <li><a href="games.html">Games</a></li>
         <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
         <li><a href="accessibility.html">Accessibility</a></li>
         <li><a href="plain.html">Plain text</a></li>
       </ul>
@@ -110,6 +112,7 @@
       <li>On one of your pieces, press Enter to pick it up. You hear the squares it can move to.</li>
       <li>Move with the arrow keys to one of those squares and press Enter again. Your move is played, and the computer answers.</li>
       <li>Press B at any time to hear the whole board in words.</li>
+      <li>On a phone, tap a square on the board, or use the arrow buttons under it, and then "Pick up or move".</li>
     </ol>
 
     <h3>Keys</h3>
@@ -137,9 +140,20 @@
 
     <p class="game-message" id="chessMessage" aria-hidden="true">Press Tab to the board, then use the arrow keys. Press B to hear the whole board.</p>
 
+    <p class="cursor-line" id="chessCursor"></p>
+
     <div id="chessBoard" class="board" role="application" tabindex="0"
          aria-label="Chess board. Arrow keys move around the board. Enter picks up a piece, and Enter again plays the move. B describes the whole board, L lists your legal moves, W says where you are, S gives the game status, U undoes, R starts again."
          aria-describedby="chessIntro"></div>
+
+    <div class="dpad" role="group" aria-label="Move around the board">
+      <button type="button" class="up" data-step="up" aria-label="Up one square">↑</button>
+      <button type="button" class="left" data-step="left" aria-label="Left one square">←</button>
+      <button type="button" class="pick" data-chess="activate">Pick up or move</button>
+      <button type="button" class="right" data-step="right" aria-label="Right one square">→</button>
+      <button type="button" class="down" data-step="down" aria-label="Down one square">↓</button>
+    </div>
+    <p class="dpad-note">On a phone, tap a square on the board, or use these arrow buttons and then "Pick up or move". On a computer the arrow keys do the same.</p>
 
     <div class="game-buttons" role="group" aria-label="Game controls">
       <button type="button" data-chess="describe">Describe the board (B)</button>
@@ -166,7 +180,8 @@
       <li>Every move is checked by the game before it is played. An illegal move is refused, and the reason is said in words.</li>
       <li>The game is one page with no pictures, no sound files and no other website. It works with no internet connection.</li>
       <li>There are no scores, no leaderboards and no statistics anywhere on this page. Nothing is saved between visits.</li>
-      <li>Everything is done with the keyboard. The mouse works too, but it is never needed.</li>
+      <li>Everything works with the keyboard. A phone works by touch, with the arrow buttons and a tap on the board. The mouse works too, but nothing needs it.</li>
+      <li>For the eye, the square the keyboard is on is outlined, the picked-up piece is outlined thicker, every square it can move to has a dot, and the last move is marked.</li>
     </ul>
   </section>
 
@@ -176,6 +191,7 @@
   <div class="wrap">
     <p class="last-updated">Last updated: <time datetime="2026-12-28">28 December 2026</time></p>
     <ul class="footer-links">
+      <li><a href="feedback.html">Tell me about a problem</a></li>
       <li><a href="accessibility.html">Accessibility statement</a></li>
       <li><a href="plain.html">Plain text version</a></li>
       <li><a href="index.html#privacy">Privacy note</a></li>

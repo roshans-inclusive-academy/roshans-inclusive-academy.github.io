@@ -1154,3 +1154,269 @@ ul.word-list { list-style: none; margin: 0; padding: 0; }
 @media print {
   .dict-search, .dict-filters, .az, .pager, .skip-note { display: none !important; }
 }
+
+/* =========================================================
+   GAMES — the additions made on 29 December 2026
+   A sighted player sees a real board; a player who cannot see
+   it gets the same game in words and keys. Touch works too:
+   every control below is a real button or a tappable square.
+   ========================================================= */
+
+/* The square the keyboard is on, written out for the eye. */
+.cursor-line {
+  margin: .2rem 0 .7rem;
+  font-weight: 700;
+}
+
+/* Small board coordinates, for the eye only: the squares are aria-hidden. */
+.board .sq, .ludoboard .lc, .snakeboard .sc { position: relative; }
+.board .coord {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  font-size: .6rem;
+  line-height: 1;
+  opacity: .85;
+  color: #14181f;
+}
+
+/* A square a picked-up piece can move to: a dot, and a thicker edge. */
+.board .sq.move::after {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: #0b4a83;
+  opacity: .75;
+}
+[data-theme="dark"] .board .sq.move::after { background: #ffd166; }
+.board .sq.last { box-shadow: inset 0 0 0 3px #7a4b00; }
+[data-theme="dark"] .board .sq.last { box-shadow: inset 0 0 0 3px #ffd166; }
+
+/* The arrow pad: big buttons, so a phone can play without tapping 34px squares. */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  max-width: 17rem;
+  margin: .8rem 0 0;
+}
+.dpad button {
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  min-height: 3rem;
+  color: var(--fg);
+  background: var(--key-bg);
+  border: 2px solid var(--control-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.dpad button:hover { background: var(--surface); }
+.dpad .up { grid-column: 2; }
+.dpad .left { grid-column: 1; grid-row: 2; }
+.dpad .pick { grid-column: 2; grid-row: 2; font-size: 1rem; }
+.dpad .right { grid-column: 3; grid-row: 2; }
+.dpad .down { grid-column: 2; grid-row: 3; }
+.dpad-note { margin: .4rem 0 0; font-size: .95rem; color: var(--muted); }
+
+/* ---------- Ludo: the board itself ---------- */
+.ludoboard {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--control-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 .8rem;
+  background: var(--surface);
+}
+.lc { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.lc.blank { background: #eef1f5; }
+[data-theme="dark"] .lc.blank { background: #101722; }
+.lc.path { background: #ece5d5; border: 1px solid #b9a98c; }
+.lc.path.safe { background: #d8e7f6; }
+.lc.home-you { background: #bcd6ef; border: 1px solid #7d9dbe; }
+.lc.home-comp { background: #f3d2c9; border: 1px solid #c08f83; }
+.lc.base-you { background: #e8f1fa; border: 1px solid #7d9dbe; }
+.lc.base-comp { background: #fbeae6; border: 1px solid #c08f83; }
+.lc.center { background: #dde6f2; border: 1px solid var(--border); }
+[data-theme="dark"] .lc.center { background: #1b2534; }
+.tok {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .6rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 2px solid #14181f;
+}
+.tok.you { background: #0b4a83; color: #ffffff; }
+.tok.comp { background: #9c1b12; color: #ffffff; }
+[data-theme="dark"] .lc.path { background: #3b3428; border-color: #6b5f49; }
+[data-theme="dark"] .lc.path.safe { background: #24384d; }
+[data-theme="dark"] .lc.home-you { background: #1e3b58; border-color: #6d90b4; }
+[data-theme="dark"] .lc.home-comp { background: #4a2a25; border-color: #a97d72; }
+[data-theme="dark"] .lc.base-you { background: #16273a; border-color: #6d90b4; }
+[data-theme="dark"] .lc.base-comp { background: #3a2320; border-color: #a97d72; }
+[data-theme="dark"] .tok.you { background: #a8d5ff; color: #06131f; border-color: #e9eff8; }
+[data-theme="dark"] .tok.comp { background: #ffb4ab; color: #2a0b08; border-color: #e9eff8; }
+.ludoboard-note { margin: 0 0 .9rem; font-size: .95rem; color: var(--muted); }
+
+/* ---------- Penalty shoot-out: tappable zones and marks ---------- */
+.goal-zone { cursor: pointer; position: relative; }
+.goal-zone:hover { background: var(--surface); }
+.goal-zone .mark {
+  position: absolute;
+  right: .3rem;
+  bottom: .2rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.goal-zone .mark.ball { color: #0b4a83; }
+.goal-zone .mark.keeper { color: #9c1b12; }
+[data-theme="dark"] .goal-zone .mark.ball { color: #a8d5ff; }
+[data-theme="dark"] .goal-zone .mark.keeper { color: #ffb4ab; }
+
+/* ---------- Snakes and ladders ---------- */
+.snakeboard {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 1 / 1;
+  border: 3px solid var(--control-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 0 0 .8rem;
+  background: var(--surface);
+}
+.sc {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  line-height: 1.1;
+  border: 1px solid var(--border);
+  padding: 0;
+}
+.sc.dark { background: #e8eef6; }
+.sc.light { background: #f8fafd; }
+.sc.ladder { background: #d7ecd9; }
+.sc.snake { background: #f7dfdc; }
+.sc .num { font-weight: 700; }
+.sc .hint { font-size: .6rem; }
+.sc .pips { display: flex; gap: 1px; margin-top: 1px; }
+.pip { width: .55rem; height: .55rem; border-radius: 50%; border: 1px solid #14181f; }
+.pip.you { background: #0b4a83; }
+.pip.comp { background: #9c1b12; }
+[data-theme="dark"] .sc.dark { background: #1e2938; }
+[data-theme="dark"] .sc.light { background: #151d2a; }
+[data-theme="dark"] .sc.ladder { background: #1d3a26; }
+[data-theme="dark"] .sc.snake { background: #3d2420; }
+[data-theme="dark"] .pip.you { background: #a8d5ff; }
+[data-theme="dark"] .pip.comp { background: #ffb4ab; }
+[data-theme="dark"] .pip { border-color: #e9eff8; }
+
+/* ---------- Memory pairs ---------- */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  width: 100%;
+  max-width: 30rem;
+  margin: 0 0 .8rem;
+}
+.mcard {
+  font: inherit;
+  aspect-ratio: 1 / 1;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2rem;
+  border: 3px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--key-bg);
+  color: var(--fg);
+  cursor: pointer;
+  padding: .2rem;
+  text-align: center;
+}
+.mcard .back { font-weight: 700; font-size: 1rem; }
+.mcard .face { font-weight: 700; font-size: .8rem; line-height: 1.15; }
+.mcard.flipped { background: var(--surface); }
+.mcard.matched { border-style: double; border-width: 5px; background: #d7ecd9; }
+[data-theme="dark"] .mcard.matched { background: #1d3a26; }
+.mcard .shape { display: block; width: 1.6rem; height: 1.6rem; margin: 0 auto .2rem; }
+.shape.circle { border-radius: 50%; }
+.shape.square { border-radius: 2px; }
+.shape.triangle { width: 0; height: 0; border-left: .9rem solid transparent; border-right: .9rem solid transparent; border-bottom: 1.5rem solid currentColor; }
+.shape.star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.shape.diamond { transform: rotate(45deg); }
+.shape.heart { clip-path: polygon(50% 100%, 0 40%, 0 18%, 25% 0, 50% 18%, 75% 0, 100% 18%, 100% 40%); }
+.shape.ring { border-radius: 50%; border: .4rem solid currentColor; background: transparent; }
+
+/* ---------- The games page and the books page ---------- */
+ul.game-list, ul.book-list { list-style: none; margin: 0; padding: 0; }
+ul.game-list > li, ul.book-list > li {
+  border-top: 1px solid var(--border);
+  padding: .9rem 0;
+}
+ul.game-list > li:first-child, ul.book-list > li:first-child { border-top: 0; padding-top: 0; }
+ul.game-list h3, ul.book-list h3 { margin: 0 0 .2rem; }
+ul.game-list p, ul.book-list p { margin: .2rem 0; }
+.book-note { font-size: .95rem; color: var(--muted); }
+
+@media print {
+  .dpad, .ludoboard, .snakeboard, .memory-grid, .goal-zone .mark { display: none !important; }
+}
+
+/* The two marks on the goal: a circle for the ball, a square for the keeper. */
+.goal-zone .mark {
+  position: absolute;
+  right: .35rem;
+  bottom: .3rem;
+  width: .85rem;
+  height: .85rem;
+  display: block;
+  border: 1px solid #14181f;
+}
+.goal-zone .mark.ball { border-radius: 50%; background: #0b4a83; }
+.goal-zone .mark.keeper { border-radius: 2px; background: #9c1b12; }
+[data-theme="dark"] .goal-zone .mark.ball { background: #a8d5ff; border-color: #e9eff8; }
+[data-theme="dark"] .goal-zone .mark.keeper { background: #ffb4ab; border-color: #e9eff8; }
+.mcard .shape { background: currentColor; }
+
+/* The shapes that are drawn with borders rather than a filled box need
+   their own rule after the filled one, or they come out as plain squares. */
+.mcard { overflow: hidden; }
+.mcard .shape.triangle {
+  width: 0;
+  height: 0;
+  background: transparent;
+  border-left: .9rem solid transparent;
+  border-right: .9rem solid transparent;
+  border-bottom: 1.5rem solid currentColor;
+  border-radius: 0;
+}
+.mcard .shape.ring {
+  background: transparent;
+  border: .4rem solid currentColor;
+}
+.mcard .shape.oval {
+  width: 1.1rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dpad .pick { font-size: .85rem; line-height: 1.15; padding: .3rem .2rem; }

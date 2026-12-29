@@ -575,6 +575,9 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
   var textRows = [];
   var messageEl = document.getElementById('chessMessage');
   var textBoardEl = document.getElementById('chessTextBoard');
+  var cursorEl = document.getElementById('chessCursor');
+  var lastFrom = -1;
+  var lastTo = -1;
 
   /* One polite live region for the whole page: the one script.js made. */
   function say(text) {
@@ -593,6 +596,9 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
       span = document.createElement('span');
       span.className = 'glyph';
       cell.appendChild(span);
+      var coord = document.createElement('span');
+      coord.className = 'coord';
+      cell.appendChild(coord);
       boardEl.appendChild(cell);
       cells.push(cell);
     }
@@ -608,8 +614,19 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
     }
   }
 
+  /* The squares the picked-up piece can move to, for the eye. */
+  function targetSquares() {
+    var out = [], moves, i;
+    if (selected === -1) { return out; }
+    moves = Engine.movesFrom(pos, selected, 'w');
+    for (i = 0; i < moves.length; i += 1) {
+      if (out.indexOf(moves[i].to) === -1) { out.push(moves[i].to); }
+    }
+    return out;
+  }
+
   function render() {
-    var i, p, f, r, cls, parts, row;
+    var i, p, f, r, cls, parts, row, targets = targetSquares();
     for (i = 0; i < 64; i += 1) {
       p = pos.board[i];
       f = i % 8;
@@ -618,9 +635,14 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
       if (p) { cls += (p === p.toUpperCase() ? ' p-w' : ' p-b'); }
       if (i === cursor) { cls += ' cur'; }
       if (i === selected) { cls += ' sel'; }
+      if (i === lastFrom || i === lastTo) { cls += ' last'; }
+      if (targets.indexOf(i) > -1) { cls += ' move'; }
       cells[i].className = cls;
       cells[i].firstChild.textContent = p ? GLYPH[p] : '';
+      cells[i].lastChild.textContent = (r === 7 ? String.fromCharCode(97 + f) : '') +
+        (f === 0 ? String(8 - r) : '');
     }
+    if (cursorEl) { cursorEl.textContent = describeSquare(cursor); }
     for (r = 0; r < 8; r += 1) {
       parts = [];
       for (f = 0; f < 8; f += 1) {
@@ -693,6 +715,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
     if (m.captured) { takenByWhite.push(m.captured); }
     selected = -1;
     cursor = m.to;
+    lastFrom = m.from;
+    lastTo = m.to;
     var st = checkGame();
     var text = moveSentence(m, 'you');
     if (!st.over && st.reason === 'check') { text += hi() ? ' शह।' : ' Check.'; }
@@ -710,6 +734,8 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
     var undo = Engine.makeMove(pos, m);
     history.push({ undo: undo, move: m, by: 'comp' });
     if (m.captured) { takenByBlack.push(m.captured); }
+    lastFrom = m.from;
+    lastTo = m.to;
     var st = checkGame();
     var text = moveSentence(m, 'comp');
     if (!st.over && st.reason === 'check') {
@@ -936,7 +962,29 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = Engine; 
     activate();
   });
 
+  /* A big arrow pad, for a phone: the board squares are small on a
+     narrow screen, but these buttons are never smaller than 48 pixels. */
+  function step(dr, dc) {
+    var f = cursor % 8, r = (cursor - f) / 8;
+    f = Math.min(7, Math.max(0, f + dc));
+    r = Math.min(7, Math.max(0, r + dr));
+    cursor = r * 8 + f;
+    render();
+    say(describeSquare(cursor));
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-step]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var way = btn.getAttribute('data-step');
+      if (way === 'up') { step(-1, 0); }
+      else if (way === 'down') { step(1, 0); }
+      else if (way === 'left') { step(0, -1); }
+      else { step(0, 1); }
+    });
+  });
+
   var actions = {
+    activate: activate,
     describe: describeBoard,
     moves: legalList,
     where: whereAmI,

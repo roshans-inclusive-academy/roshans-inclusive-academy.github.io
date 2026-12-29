@@ -67,11 +67,13 @@
         <li><a href="index-hi.html#poems">कविता और नोट्स</a></li>
         <li><a href="poems-hi.html">कविताएँ</a></li>
         <li><a href="dictionary-hi.html">शब्दकोश</a></li>
+        <li><a href="books-hi.html">किताबें</a></li>
         <li><a href="student-links-hi.html">छात्र लिंक</a></li>
         <li><a href="resume-hi.html">रिज़्यूमे बनाइए</a></li>
         <li><a href="resources-hi.html">संसाधन</a></li>
-        <li><a href="index-hi.html#games">खेल</a></li>
+        <li><a href="games-hi.html">खेल</a></li>
         <li><a href="index-hi.html#contact">संपर्क</a></li>
+        <li><a href="feedback-hi.html">प्रतिक्रिया</a></li>
         <li><a href="accessibility-hi.html">सुगम्यता</a></li>
         <li><a href="plain-hi.html">सादा पाठ</a></li>
       </ul>
@@ -137,9 +139,20 @@
 
     <p class="game-message" id="chessMessage" aria-hidden="true"><span lang="en">Tab</span> दबाकर बोर्ड पर जाइए, फिर तीर के बटन चलाइए। पूरा बोर्ड सुनने के लिए <span lang="en">B</span> दबाइए।</p>
 
+    <p class="cursor-line" id="chessCursor"></p>
+
     <div id="chessBoard" class="board" role="application" tabindex="0"
          aria-label="शतरंज का बोर्ड। तीर के बटनों से बोर्ड पर चलिए। Enter से मोहरा उठाइए, और दोबारा Enter से चाल चलिए। B से पूरा बोर्ड सुनिए, L से अपनी जायज़ चालें, W से अपनी जगह, S से खेल की हालत, U से चाल वापस, R से नया खेल।"
          aria-describedby="chessIntro"></div>
+
+    <div class="dpad" role="group" aria-label="बोर्ड पर चलिए">
+      <button type="button" class="up" data-step="up" aria-label="एक खाना ऊपर">↑</button>
+      <button type="button" class="left" data-step="left" aria-label="एक खाना बाएँ">←</button>
+      <button type="button" class="pick" data-chess="activate">मोहरा उठाइए या चलिए</button>
+      <button type="button" class="right" data-step="right" aria-label="एक खाना दाएँ">→</button>
+      <button type="button" class="down" data-step="down" aria-label="एक खाना नीचे">↓</button>
+    </div>
+    <p class="dpad-note">फ़ोन पर बोर्ड का कोई खाना दबाइए, या इन तीर वाले बटनों से चलिए और फिर "मोहरा उठाइए या चलिए" दबाइए। कंप्यूटर पर कीबोर्ड के तीर भी यही करते हैं।</p>
 
     <div class="game-buttons" role="group" aria-label="खेल के बटन">
       <button type="button" data-chess="describe">बोर्ड सुनाइए (B)</button>
@@ -176,6 +189,7 @@
   <div class="wrap">
     <p class="last-updated">आख़िरी बार बदला: <time datetime="2026-12-28">28 दिसंबर 2026</time></p>
     <ul class="footer-links">
+      <li><a href="feedback-hi.html">कोई दिक्कत बताइए</a></li>
       <li><a href="accessibility-hi.html">सुगम्यता का बयान</a></li>
       <li><a href="plain-hi.html">सादा पाठ</a></li>
       <li><a href="index-hi.html#privacy">निजता नोट</a></li>

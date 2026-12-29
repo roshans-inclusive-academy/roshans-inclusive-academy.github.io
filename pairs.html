@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Memory pairs — Raushan Kumar</title>
+
+<meta name="description" content="Sixteen cards, eight pairs of shapes. Every card says its number and its shape in words, so the game works the same with a screen reader as with your eyes.">
+<meta name="author" content="Raushan Kumar">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e2033" media="(prefers-color-scheme: dark)">
+
+<link rel="alternate" hreflang="hi" href="pairs-hi.html">
+<link rel="alternate" hreflang="en" href="pairs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raushan Kumar">
+<meta property="og:title" content="Memory pairs — Raushan Kumar">
+<meta property="og:description" content="Sixteen cards, eight pairs of shapes. Every card says its number and its shape in words, so the game works the same with a screen reader as with your eyes.">
+<meta property="og:locale" content="en_IN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b4f8a'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ERK%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://roshans-inclusive-academy.github.io/pairs.html">
+<link rel="stylesheet" href="style.css">
+
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('rk-theme');
+    if (!t) {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+    if (localStorage.getItem('rk-contrast') === 'high') {
+      document.documentElement.setAttribute('data-contrast', 'high');
+    }
+    var f = localStorage.getItem('rk-font');
+    if (f) { document.documentElement.style.fontSize = f + '%'; }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body id="top" data-contact-email="raushankumar400@outlook.com">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="lang-switch"><a href="pairs-hi.html" lang="hi" hreflang="hi">हिंदी में पढ़ें</a></p>
+    <p class="site-name"><a href="index.html">Raushan Kumar</a></p>
+    <p class="tagline">Student, poet and teacher</p>
+
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About me</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#poems">Poems and notes</a></li>
+        <li><a href="poems.html">Poems</a></li>
+        <li><a href="dictionary.html">Dictionary</a></li>
+        <li><a href="student-links.html">Student links</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="resume.html">Resume builder</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="accessibility.html">Accessibility</a></li>
+        <li><a href="plain.html">Plain text</a></li>
+      </ul>
+    </nav>
+
+    <p class="print-only print-contact">
+      raushankumar400@outlook.com &nbsp;·&nbsp; Delhi, India
+    </p>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap" role="group" aria-label="Display settings">
+    <button type="button" id="incFont" aria-label="Increase text size">A+</button>
+    <button type="button" id="decFont" aria-label="Decrease text size">A−</button>
+    <button type="button" id="toggleTheme" aria-pressed="false">Dark theme</button>
+    <button type="button" id="toggleContrast" aria-pressed="false">High contrast</button>
+    <button type="button" id="toggleSpeech" aria-pressed="false" aria-describedby="speechNote">Spoken feedback</button>
+    <button type="button" id="printBtn">Print or save as PDF</button>
+    <p id="speechNote" class="toolbar-note">Spoken feedback reads each message aloud. It is off by default, so it does not talk over your screen reader.</p>
+  </div>
+</div>
+
+<main id="main" tabindex="-1" class="wrap">
+
+  <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <h1 class="page-title">Memory pairs</h1>
+  <p class="lead">Sixteen cards, eight pairs of shapes. Turn up two cards at a time and find the pairs. Every card says its number, and when it is turned up it says its shape and colour in words, so the game is the same with a screen reader as with your eyes.</p>
+
+  <section class="card no-print" id="how" tabindex="-1" aria-labelledby="howTitle">
+    <h2 id="howTitle">How to play, in short</h2>
+    <ol class="plain">
+      <li>Press Tab until you reach the cards. They are numbered 1 to 16, four in a row.</li>
+      <li>Press Enter on a card to turn it over. You hear what is on it.</li>
+      <li>Turn over a second card. If the two shapes match, they stay face up. If not, they turn back after a moment.</li>
+      <li>Find all eight pairs. The page counts your tries.</li>
+    </ol>
+
+    <h3>Keys</h3>
+    <ul class="plain keys-list">
+      <li><kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> move between the cards.</li>
+      <li><kbd>Arrow keys</kbd> move between the cards too, one card at a time.</li>
+      <li><kbd>Enter</kbd> or <kbd>Space</kbd> turns over the card you are on.</li>
+      <li><kbd>S</kbd> says how many pairs you have found and how many tries you have made.</li>
+      <li><kbd>N</kbd> starts a new game, with the cards in a new order.</li>
+    </ul>
+
+    <p>Nothing is timed. A card stays up until you turn a second one, so you can take as long as you like.</p>
+    <p>The eight shapes are a red circle, a blue square, a green triangle, a yellow star, a purple diamond, an orange heart, a black ring and a teal oval. Each pair has its own shape as well as its own colour, so the game is just as clear if colours are hard to tell apart.</p>
+  </section>
+
+  <section class="card no-print" id="play" tabindex="-1" aria-labelledby="playTitle">
+    <h2 id="playTitle">The cards</h2>
+    <p id="pairsIntro">Sixteen cards, face down, numbered 1 to 16 from the top left. The line under the cards says how many pairs you have found and how many tries you have made.</p>
+
+    <p class="game-message" id="pairsMessage" aria-hidden="true">Press Tab to the cards, then Enter to turn one over.</p>
+    <p class="dict-count" id="pairsCount">0 of 8 pairs found, in 0 tries.</p>
+
+    <div id="pairsGrid" class="memory-grid" role="group" aria-label="Sixteen cards, face down. Enter turns over the card you are on. The arrow keys move between the cards."></div>
+
+    <div class="game-buttons" role="group" aria-label="Game controls">
+      <button type="button" data-pairs="status">How am I doing (S)</button>
+      <button type="button" data-pairs="new">New game (N)</button>
+    </div>
+
+    <noscript>
+      <p><strong>This game needs JavaScript.</strong> The eight shapes are listed above, and the same game can be played with a real pack of cards.</p>
+    </noscript>
+  </section>
+
+  <section class="card no-print" id="aboutGame" tabindex="-1" aria-labelledby="aboutGameTitle">
+    <h2 id="aboutGameTitle">About this game</h2>
+    <ul class="plain">
+      <li>The cards are shuffled afresh every time, so no two games are the same.</li>
+      <li>Every card is a real button with its own name, so a screen reader reads it, a finger can tap it, and a mouse can click it.</li>
+      <li>One page, no pictures, no sound files and no other website. It works with no internet connection.</li>
+      <li>No scores are saved, there is no leaderboard, and nothing is kept between visits.</li>
+      <li>Nothing is timed, and nothing needs fast pressing.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="last-updated">Last updated: <time datetime="2026-12-29">29 December 2026</time></p>
+    <ul class="footer-links">
+      <li><a href="games.html">All the games</a></li>
+      <li><a href="feedback.html">Tell me about a problem</a></li>
+      <li><a href="accessibility.html">Accessibility statement</a></li>
+      <li><a href="plain.html">Plain text version</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+    <p class="copyright">© <span id="year">2026</span> Raushan Kumar.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="games-pairs.js"></script>
+</body>
+</html>
