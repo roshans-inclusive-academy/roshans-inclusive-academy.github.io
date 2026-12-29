@@ -1069,3 +1069,88 @@ kbd {
 .contact-list,
 .contact-list li,
 .print-contact { overflow-wrap: anywhere; }
+
+/* ---------- Dictionary ----------
+   The words page. Nothing has a fixed width, every control is at least
+   44 by 44 pixels, and a letter is shown as pressed or not pressed in
+   words for a screen reader as well as in colour. */
+.skip-note { margin: .2rem 0 1rem; font-weight: 700; }
+
+.dict-search { margin: 0 0 1rem; }
+.dict-search > label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.dict-search .row button { min-height: var(--tap); }
+
+.dict-filters {
+  display: grid;
+  gap: .9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin: 0 0 1rem;
+}
+.dict-filters .field { margin: 0; }
+
+.az h3 { margin: 0 0 .4rem; }
+ul.az-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+ul.az-list button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: .3rem .55rem;
+  border: 2px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--key-bg);
+  color: var(--fg);
+  font-weight: 700;
+}
+ul.az-list button:hover { background: var(--surface); }
+ul.az-list button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  border-color: var(--accent-bg);
+}
+
+.dict-count { font-weight: 700; margin: .2rem 0 1rem; }
+
+ul.word-list { list-style: none; margin: 0; padding: 0; }
+.word-entry {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0 .2rem;
+}
+.word-entry:first-child { border-top: 0; padding-top: 0; }
+.word-entry h3 {
+  margin: 0 0 .3rem;
+  font-size: 1.2rem;
+}
+.word-entry p { margin: .2rem 0; }
+.word-entry .label { font-weight: 700; }
+.word-entry .sentence { color: var(--muted); }
+.word-note { margin: 0 0 1rem; font-weight: 700; }
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem;
+  margin: 1.4rem 0 0;
+}
+.pager button {
+  min-height: var(--tap);
+  padding: .5rem .95rem;
+  border: 2px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--key-bg);
+  color: var(--fg);
+  font-weight: 700;
+}
+.pager button:hover:not([disabled]) { background: var(--surface); }
+.pager button[disabled] { opacity: .6; cursor: default; }
+.page-info { margin: 0; font-weight: 700; }
+
+@media print {
+  .dict-search, .dict-filters, .az, .pager, .skip-note { display: none !important; }
+}
